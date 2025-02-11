@@ -1,0 +1,7 @@
+/node_modules/
+/dist
+/src/**/*.js
+.env
+.idea
+.vscode
+.DS_Store
