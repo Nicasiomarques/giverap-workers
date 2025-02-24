@@ -3,7 +3,7 @@ import { serverLogger } from "@/src/adapters/logging";
 export const polling = (
   name: string,
   callback: () => Promise<void>,
-  interval: number,
+  interval: number
 ) => {
   let running = false;
 
@@ -18,7 +18,7 @@ export const polling = (
       running = true;
       await callback();
     } catch (error) {
-      serverLogger.error(`Error on polling ${name} ${{ error }}`);
+      serverLogger.error(`Error on polling ${name} ${JSON.stringify(error)}`);
     } finally {
       running = false;
     }
