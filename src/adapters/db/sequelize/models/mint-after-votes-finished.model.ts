@@ -1,17 +1,9 @@
-import { DataTypes, Sequelize } from "sequelize";
+import { DataTypes, Sequelize, Model } from "sequelize";
 
 import { baseEventProps } from "../base-props";
+import { MintAfterVotesFinished } from "@/src/core/domain/events/sui-event.contracts";
 
-export class MintAfterVotesFinishedModel {
-  public wal_value!: number;
-  public fee!: number;
-  public protocol_fee!: number;
-  public node_id!: string;
-  public lst!: string;
-  public wal_epoch!: number;
-  public activation_epoch!: number;
-  public nft_id!: string;
-}
+export class MintAfterVotesFinishedModel extends Model<MintAfterVotesFinished> {}
 
 export const initMintAfterVotesFinishedModel = async (sequelize: Sequelize) => {
   MintAfterVotesFinishedModel.init(

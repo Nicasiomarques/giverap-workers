@@ -1,16 +1,9 @@
-import { DataTypes, Sequelize } from "sequelize";
+import { DataTypes, Sequelize, Model } from "sequelize";
 
 import { baseEventProps } from "../base-props";
+import { BurnTuskrStakeNFT } from "@/src/core/domain/events/sui-event.contracts";
 
-export class BurnTuskrStakeNFTModel {
-  public node_id!: string;
-  public lst!: string;
-  public wal_epoch!: number;
-  public activation_epoch!: number;
-  public wal_value!: number;
-  public lst_value!: number;
-  public nft_id!: string;
-}
+export class BurnTuskrStakeNFTModel extends Model<BurnTuskrStakeNFT> {}
 
 export const initBurnTuskrStakeNFTModel = async (sequelize: Sequelize) => {
   BurnTuskrStakeNFTModel.init(

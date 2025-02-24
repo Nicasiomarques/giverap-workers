@@ -1,16 +1,9 @@
-import { DataTypes, Sequelize } from "sequelize";
+import { DataTypes, Sequelize, Model } from "sequelize";
 
 import { baseEventProps } from "../base-props";
+import { Mint } from "@/src/core/domain/events/sui-event.contracts";
 
-export class MintModel {
-  public wal_value!: number;
-  public lst_value!: number;
-  public fee!: number;
-  public protocol_fee!: number;
-  public node_id!: string;
-  public lst!: string;
-  public wal_epoch!: number;
-}
+export class MintModel extends Model<Mint> {}
 
 export const initMintModel = async (sequelize: Sequelize) => {
   MintModel.init(

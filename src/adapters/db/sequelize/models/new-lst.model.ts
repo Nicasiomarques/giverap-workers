@@ -1,14 +1,9 @@
-import { DataTypes, Sequelize } from "sequelize";
+import { DataTypes, Sequelize, Model } from "sequelize";
 
 import { baseEventProps } from "../base-props";
+import { NewLST } from "@/src/core/domain/events/sui-event.contracts";
 
-export class NewLSTModel {
-  public lst!: string;
-  public inner_state!: string;
-  public state!: string;
-  public metadata!: string;
-  public wal_epoch!: number;
-}
+export class NewLSTModel extends Model<NewLST> {}
 
 export const initNewLSTModel = async (sequelize: Sequelize) => {
   NewLSTModel.init(

@@ -1,10 +1,9 @@
-import { DataTypes, Sequelize } from "sequelize";
+import { DataTypes, Sequelize, Model } from "sequelize";
 
 import { baseEventProps } from "../base-props";
+import { NewAdmin } from "@/src/core/domain/events/sui-event.contracts";
 
-export class NewAdminModel {
-  public address!: string;
-}
+export class NewAdminModel extends Model<NewAdmin> {}
 
 export const initNewAdminModel = async (sequelize: Sequelize) => {
   NewAdminModel.init(

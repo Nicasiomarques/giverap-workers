@@ -1,11 +1,8 @@
-import { DataTypes, Sequelize } from "sequelize";
+import { DataTypes, Model, Sequelize } from "sequelize";
 import { baseEventProps } from "../base-props";
+import { AddNode } from "@/src/core/domain/events/sui-event.contracts";
 
-export class AddNodeModel {
-  public node_id!: string;
-  public lst!: string;
-  public wal_epoch!: number;
-}
+export class AddNodeModel extends Model<AddNode> {}
 
 export const initAddNodeModel = async (sequelize: Sequelize) => {
   AddNodeModel.init(

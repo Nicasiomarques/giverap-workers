@@ -1,15 +1,9 @@
-import { DataTypes, Sequelize } from "sequelize";
+import { DataTypes, Model, Sequelize } from "sequelize";
 
 import { baseEventProps } from "../base-props";
+import { BurnLst } from "@/src/core/domain/events/sui-event.contracts";
 
-export class BurnLstModel {
-  public lst!: string;
-  public wal_value!: number;
-  public lst_value!: number;
-  public fee!: number;
-  public protocol_fee!: number;
-  public wal_epoch!: number;
-}
+export class BurnLstModel extends Model<BurnLst>{}
 
 export const initBurnLstModel = async (sequelize: Sequelize) => {
   BurnLstModel.init(

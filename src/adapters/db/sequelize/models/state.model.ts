@@ -1,10 +1,8 @@
-import { DataTypes, Sequelize } from "sequelize";
+import { DataTypes, Sequelize, Model } from "sequelize";
 
 import { baseEventProps } from "../base-props";
 
-export class StateModel {
-  public type!: string;
-}
+export class StateModel extends Model {}
 
 export const initStateModel = async (sequelize: Sequelize) => {
   StateModel.init(

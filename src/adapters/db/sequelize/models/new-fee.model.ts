@@ -1,15 +1,9 @@
-import { DataTypes, Sequelize } from "sequelize";
+import { DataTypes, Model, Sequelize } from "sequelize";
 
 import { baseEventProps } from "../base-props";
+import { NewFee } from "@/src/core/domain/events/sui-event.contracts";
 
-export class NewFeeModel {
-  public lst!: string;
-  public mint!: number;
-  public burn!: number;
-  public transmute!: number;
-  public protocol!: number;
-  public wal_epoch!: number;
-}
+export class NewFeeModel extends Model<NewFee> {}
 
 export const initNewFeeModel = async (sequelize: Sequelize) => {
   NewFeeModel.init(

@@ -1,16 +1,8 @@
-import { DataTypes, Sequelize } from "sequelize";
+import { DataTypes, Sequelize, Model } from "sequelize";
 import { baseEventProps } from "../base-props";
+import { Transmute } from "@/src/core/domain/events/sui-event.contracts";
 
-export class TransmuteModel {
-  public from_lst!: string;
-  public to_lst!: string;
-  public from_value!: number;
-  public to_value!: number;
-  public wal_value!: number;
-  public wal_epoch!: number;
-  public fee!: number;
-  public protocol_fee!: number;
-}
+export class TransmuteModel extends Model<Transmute> {}
 
 export const initTransmuteModel = async (sequelize: Sequelize) => {
   TransmuteModel.init(

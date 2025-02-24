@@ -1,17 +1,9 @@
-import { DataTypes, Sequelize } from "sequelize";
+import { DataTypes, Sequelize, Model } from "sequelize";
 
 import { baseEventProps } from "../base-props";
+import { StakedWalRemoved } from "@/src/core/domain/events/sui-event.contracts";
 
-export class StakedWalRemovedModel {
-  public node_id!: string;
-  public lst!: string;
-  public staked_wal!: string;
-  public activation_epoch!: number;
-  public split!: boolean;
-  public principal!: number;
-  public total_wal_value!: number;
-  public wal_epoch!: number;
-}
+export class StakedWalRemovedModel extends Model<StakedWalRemoved> {}
 
 export const initStakedWalRemovedModel = async (sequelize: Sequelize) => {
   StakedWalRemovedModel.init(

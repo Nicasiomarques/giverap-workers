@@ -1,12 +1,8 @@
-import { DataTypes, Sequelize } from "sequelize";
+import { DataTypes, Sequelize, Model } from "sequelize";
 import { baseEventProps } from "../base-props";
+import { SyncExchangeRate } from "@/src/core/domain/events/sui-event.contracts";
 
-export class SyncExchangeRateModel {
-  public lst!: string;
-  public wal_epoch!: number;
-  public total_wal_value!: number;
-  public lst_value!: number;
-}
+export class SyncExchangeRateModel extends Model<SyncExchangeRate> {}
 
 export const initSyncExchangeRateModel = async (sequelize: Sequelize) => {
   SyncExchangeRateModel.init(
