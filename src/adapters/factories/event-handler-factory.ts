@@ -3,7 +3,7 @@ import { ModelStatic } from "sequelize";
 import { TSUIEvent } from "@/src/core/domain/events/sui-event.contracts";
 
 import { genericEventSave } from "../db/sequelize/generic-event-save";
-import { SuiEvent } from "../sui-events/sui-events.type";
+import { SuiEvent } from "../sui-events/sui-events.types";
 
 export const createEventHandler = <T extends TSUIEvent>(
   Model: ModelStatic<any>,

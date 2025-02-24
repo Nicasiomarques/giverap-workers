@@ -5,7 +5,7 @@ import {
   SuiEvent,
   SuiNetwork,
   VALID_NETWORKS,
-} from "./sui-events.type";
+} from "./sui-events.types";
 
 export const intoSuiEvent = <T>({
   parsedJson,

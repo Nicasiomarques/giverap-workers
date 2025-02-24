@@ -5,7 +5,7 @@ import { createSuiEventCursor } from "@/src/core/usecases/sui-event-cursor";
 
 import { createSuiEventListener } from "../sui-events/listenner";
 import { createSuiEventWorker } from "../sui-events/sui-event-worker";
-import { VALID_NETWORKS } from "../sui-events/sui-events.type";
+import { VALID_NETWORKS } from "../sui-events/sui-events.types";
 import { isValidNetwork } from "../sui-events/sui-events.utils";
 
 export * from "./event-handler-factory";

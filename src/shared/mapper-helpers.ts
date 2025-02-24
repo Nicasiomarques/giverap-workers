@@ -1,4 +1,4 @@
-import { SuiEvent } from "../adapters/sui-events/sui-events.type";
+import { SuiEvent } from "../adapters/sui-events/sui-events.types";
 
 export type Raw<T> = { pos0: T };
 export type WithUnique<T> = T & UniqueProps;

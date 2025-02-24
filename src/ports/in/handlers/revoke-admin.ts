@@ -1,4 +1,4 @@
-import { SuiEvent } from "@/src/adapters/sui-events/sui-events.type";
+import { SuiEvent } from "@/src/adapters/sui-events/sui-events.types";
 import { RevokeAdmin } from "@/src/core/domain/events/sui-event.contracts";
 import { mapUniqueProps, Raw, WithUnique } from "@/src/shared/mapper-helpers";
 

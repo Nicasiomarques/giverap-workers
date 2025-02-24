@@ -1,7 +1,7 @@
 import { serverLogger } from "@/src/adapters/logging";
 
-import { BlizzardEvents } from "./sui-events.type";
-import { SuiEvent, SuiEventHandler } from "./sui-events.type";
+import { BlizzardEvents } from "./sui-events.types";
+import { SuiEvent, SuiEventHandler } from "./sui-events.types";
 
 export const createSuiEventWorker = (suiEventListener: { subscribe: any }) => {
   const activeSubscriptions = new Map<string, () => void>();

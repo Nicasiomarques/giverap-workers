@@ -2,7 +2,7 @@ import { BlizzardEvents } from "@/src/core/domain/events";
 
 import { eventHandlers } from "../factories/handlers";
 import { serverLogger } from "../logging";
-import { SuiEvent } from "./sui-events.type";
+import { SuiEvent } from "./sui-events.types";
 
 interface EventHandlerConfig {
   name: BlizzardEvents;

@@ -6,25 +6,20 @@ import {
 
 import { StateModel } from "../models/state.model";
 
-export const setLastCursor = async (cursor: SuiCursor): Promise<void> => {
-  await StateModel.upsert(cursor).catch((error) => {
+export const setLastCursor = (cursor: SuiCursor) =>
+  StateModel.upsert(cursor).catch((error) => {
     if (error.name === "SequelizeUniqueConstraintError") {
       serverLogger.warn(
         "[ListenerStateRepository]: Ignored duplicated record:",
-        error.message,
+        error.message
       );
       return;
     }
     throw error;
   });
-};
 
-export const getLastCursor = async (
-  type: string,
-): Promise<SuiCursor | null> => {
-  const state = await StateModel.findOne({ where: { type } });
-  return !state ? null : state;
-};
+export const getLastCursor = (type: string): Promise<SuiCursor | null> =>
+  StateModel.findOne({ where: { type } });
 
 export const listenerStateRepository: IListenerStateRepository = {
   setLastCursor,

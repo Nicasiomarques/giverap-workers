@@ -18,9 +18,8 @@ export const saveEvent =
   async ({ eventType, payload }: SaveEventArgs): Promise<void> => {
     const handler = eventHandlers[eventType].handler;
 
-    if (!handler) {
+    if (!handler)
       throw new Error(`Handler not found for this event: ${eventType}`);
-    }
 
     await handler.handle(payload);
   };

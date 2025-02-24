@@ -1,5 +1,6 @@
 import { serverLogger } from "@/src/adapters/logging";
 import { BlizzardEvents } from "@/src/core/domain/events";
+import { SuiEventCursor } from "@/src/ports/in/sui-event-cursor";
 import { polling } from "@/src/shared/helpers";
 
 import { makeSuiClient } from "../factories";
@@ -8,12 +9,12 @@ import {
   SuiEvent,
   SuiEventHandler,
   Unsubscribe,
-} from "./sui-events.type";
+} from "./sui-events.types";
 import { getEventTypeByName, intoSuiEvent } from "./sui-events.utils";
 
 export const getEvents: GetEvents = async (
   callback,
-  { client, filter, cursor, name, limit },
+  { client, filter, cursor, name, limit }
 ) => {
   const { hasNextPage, data, nextCursor } = await client.queryEvents({
     query: { MoveEventType: getEventTypeByName(name), ...filter },
@@ -21,46 +22,44 @@ export const getEvents: GetEvents = async (
     order: "ascending",
     cursor,
   });
+
   if (data.length) await callback(data);
+
   serverLogger.info(`Processing on ${name}: ${data.length}`);
+
   return hasNextPage
     ? getEvents(callback, { name, client, filter, cursor: nextCursor })
     : nextCursor;
 };
 
-export const createSubscribe = (
-  suiEventCursor: any,
-  suiClient = makeSuiClient(),
-) => {
-  return <T>(
+export const createSubscribe =
+  (suiEventCursor: SuiEventCursor.Response, client = makeSuiClient()) =>
+  <T>(
     name: BlizzardEvents,
-    handler: SuiEventHandler<SuiEvent<T>>,
-  ): Unsubscribe => {
-    return polling(
+    handler: SuiEventHandler<SuiEvent<T>>
+  ): Unsubscribe =>
+    polling(
       `sui-events-${name}`,
       async () => {
         const cursor = await suiEventCursor.fetchLastCursor(name);
+
         const nextCursor = await getEvents(
           async (events) =>
             events.forEach((event) => handler(intoSuiEvent<T>(event))),
-          { name, limit: 1, client: suiClient, cursor },
+          { name, limit: 1, client, cursor }
         );
+
         if (nextCursor)
-          await suiEventCursor.saveCursor({
+          suiEventCursor.saveCursor({
             ...nextCursor,
-            type: name,
             name,
           });
       },
-      Number(process.env.EVENTS_POLL_INTERVAL!),
+      Number(process.env.EVENTS_POLL_INTERVAL!)
     );
-  };
-};
 
-// Export a factory function that creates a listener instance
-export const createSuiEventListener = (suiEventCursor: any) => {
-  const suiClient = makeSuiClient();
-  return {
-    subscribe: createSubscribe(suiEventCursor, suiClient),
-  };
-};
+export const createSuiEventListener = (
+  suiEventCursor: SuiEventCursor.Response
+) => ({
+  subscribe: createSubscribe(suiEventCursor),
+});

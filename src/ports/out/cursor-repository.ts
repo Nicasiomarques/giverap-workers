@@ -5,6 +5,6 @@ export type SuiCursor = {
 };
 
 export interface IListenerStateRepository {
-  setLastCursor(cursor: SuiCursor): Promise<void>;
+  setLastCursor(cursor: SuiCursor): void;
   getLastCursor(type: string): Promise<SuiCursor | null>;
 }
