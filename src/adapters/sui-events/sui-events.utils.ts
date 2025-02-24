@@ -16,6 +16,5 @@ export const intoSuiEvent = <T>({
 export const getEventTypeByName = (name: BlizzardEvents) =>
   `${process.env.EVENT_PACKAGE_ID}::${process.env.EVENT_WRAPPER_MODULE}::${process.env.EVENT_WRAPPER_STRUCT}<${process.env.EVENT_PACKAGE_ID}::${process.env.EVENT_MODULE}::${name}>`;
 
-export const isValidNetwork = (
-  network: string | undefined,
-): network is SuiNetwork => VALID_NETWORKS.includes(network as SuiNetwork);
+export const isValidNetwork = (network: string | undefined): network is SuiNetwork =>
+  VALID_NETWORKS.includes(network as SuiNetwork);

@@ -15,13 +15,10 @@ export const fetchLastCursor =
 
 export const saveCursor =
   (listenerRepository: IListenerStateRepository) =>
-  (cursor: Omit<SuiCursor, "type"> & { name: BlizzardEvents }) => {
+  (cursor: SuiCursor) => {
     if (!cursor) return;
 
-    listenerRepository.setLastCursor({
-      ...cursor,
-      type: getEventTypeByName(cursor.name),
-    });
+    listenerRepository.setLastCursor(cursor);
   };
 
 // Export a factory function that returns an object with the cursor functions

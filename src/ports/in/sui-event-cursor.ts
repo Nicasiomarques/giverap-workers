@@ -10,8 +10,6 @@ export namespace SuiEventCursor {
   export type Argument = IListenerStateRepository;
   export type Response = {
     fetchLastCursor: (name: BlizzardEvents) => Promise<SuiCursor>;
-    saveCursor: (
-      cursor: Omit<SuiCursor, "type"> & { name: BlizzardEvents },
-    ) => void;
+    saveCursor: (cursor: SuiCursor) => void;
   };
 }

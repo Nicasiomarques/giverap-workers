@@ -49,11 +49,13 @@ export const createSubscribe =
           { name, limit: 1, client, cursor },
         );
 
-        if (nextCursor)
+        if (nextCursor) {
           suiEventCursor.saveCursor({
-            ...nextCursor,
-            name,
+            type: getEventTypeByName(name),
+            eventSeq: nextCursor.eventSeq,
+            txDigest: nextCursor.txDigest,
           });
+        }
       },
       Number(process.env.EVENTS_POLL_INTERVAL!),
     );
