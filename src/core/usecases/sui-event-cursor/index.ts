@@ -4,18 +4,18 @@ import {
   SuiCursor,
 } from "@/src/ports/out/cursor-repository";
 
-import { MemezEvents } from "../../domain/events";
+import { BlizzardEvents } from "../../domain/events";
 
 export const fetchLastCursor =
   (listenerRepository: IListenerStateRepository) =>
-  async (name: MemezEvents) => {
+  async (name: BlizzardEvents) => {
     const type = getEventTypeByName(name);
     return await listenerRepository.getLastCursor(type);
   };
 
 export const saveCursor =
   (listenerRepository: IListenerStateRepository) =>
-  async (cursor: SuiCursor & { name: MemezEvents }) => {
+  async (cursor: SuiCursor & { name: BlizzardEvents }) => {
     if (!cursor) return;
 
     await listenerRepository.setLastCursor({

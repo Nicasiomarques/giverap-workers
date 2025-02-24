@@ -1,16 +1,16 @@
-import { MemezEvents } from "@/src/core/domain/events";
+import { BlizzardEvents } from "@/src/core/domain/events";
 
 import { eventHandlers } from "../factories/handlers";
 import { serverLogger } from "../logging";
 import { SuiEvent } from "./sui-events.type";
 
 interface EventHandlerConfig {
-  name: MemezEvents;
+  name: BlizzardEvents;
   handler: (event: SuiEvent<unknown>) => Promise<void>;
 }
 
 const createEventHandler = (
-  eventName: MemezEvents,
+  eventName: BlizzardEvents,
   handler: (typeof eventHandlers)[keyof typeof eventHandlers],
 ): EventHandlerConfig => ({
   name: eventName,
@@ -28,5 +28,5 @@ const createEventHandler = (
 export const suiEventHandlers: EventHandlerConfig[] = Object.entries(
   eventHandlers,
 ).map(([eventName, handler]) =>
-  createEventHandler(eventName as MemezEvents, handler),
+  createEventHandler(eventName as BlizzardEvents, handler),
 );

@@ -5,7 +5,7 @@ import type {
   SuiEventFilter,
 } from "@mysten/sui/client";
 
-import { MemezEvents } from "@/src/core/domain/events";
+import { BlizzardEvents } from "@/src/core/domain/events";
 
 export type SuiEvent<T = unknown> = T & {
   metadata: MystenSuiEvent;
@@ -27,11 +27,11 @@ export interface GetEvents {
     options: {
       limit?: number;
       cursor?: EventId;
-      name: MemezEvents;
+      name: BlizzardEvents;
       client: SuiClient;
       filter?: SuiEventFilter;
-    },
+    }
   ): Promise<EventId>;
 }
 
-export { EventId, MemezEvents };
+export { BlizzardEvents,EventId };

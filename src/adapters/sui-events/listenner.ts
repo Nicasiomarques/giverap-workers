@@ -1,5 +1,5 @@
 import { serverLogger } from "@/src/adapters/logging";
-import { MemezEvents } from "@/src/core/domain/events";
+import { BlizzardEvents } from "@/src/core/domain/events";
 import { polling } from "@/src/shared/helpers";
 
 import { makeSuiClient } from "../factories";
@@ -33,7 +33,7 @@ export const createSubscribe = (
   suiClient = makeSuiClient(),
 ) => {
   return <T>(
-    name: MemezEvents,
+    name: BlizzardEvents,
     handler: SuiEventHandler<SuiEvent<T>>,
   ): Unsubscribe => {
     return polling(

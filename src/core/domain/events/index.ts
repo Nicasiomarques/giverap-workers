@@ -1,4 +1,4 @@
-export enum MemezEvents {
+export enum BlizzardEvents {
   FinishSuperAdminTransfer = "FinishSuperAdminTransfer",
   StartSuperAdminTransfer = "StartSuperAdminTransfer",
   MintAfterVotesFinished = "MintAfterVotesFinished",
