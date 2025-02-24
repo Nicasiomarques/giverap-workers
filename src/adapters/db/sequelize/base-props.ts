@@ -1,4 +1,4 @@
-import { DataTypes} from "sequelize";
+import { DataTypes } from "sequelize";
 
 export const baseEventProps = {
   txDigest: {
@@ -10,4 +10,4 @@ export const baseEventProps = {
     type: DataTypes.STRING,
     allowNull: false,
   },
-}
+};

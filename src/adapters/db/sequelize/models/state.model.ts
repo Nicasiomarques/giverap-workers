@@ -1,4 +1,4 @@
-import { DataTypes, Sequelize, Model } from "sequelize";
+import { DataTypes, Model, Sequelize } from "sequelize";
 
 import { baseEventProps } from "../base-props";
 
@@ -12,7 +12,7 @@ export const initStateModel = async (sequelize: Sequelize) => {
         type: DataTypes.STRING,
         allowNull: false,
         unique: true,
-      }
+      },
     },
     {
       sequelize,

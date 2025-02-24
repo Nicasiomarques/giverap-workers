@@ -18,11 +18,13 @@ export const setLastCursor = (cursor: SuiCursor) =>
     throw error;
   });
 
-export const getLastCursor = async (type: string): Promise<SuiCursor | null> => {
+export const getLastCursor = async (
+  type: string,
+): Promise<SuiCursor | null> => {
   const lastCursor = await StateModel.findOne({ where: { type } });
   if (!lastCursor) return null;
   return lastCursor as unknown as SuiCursor;
-}
+};
 
 export const listenerStateRepository: IListenerStateRepository = {
   setLastCursor,

@@ -1,6 +1,8 @@
-import { DataTypes, Sequelize, Model } from "sequelize";
-import { baseEventProps } from "../base-props";
+import { DataTypes, Model, Sequelize } from "sequelize";
+
 import { Transmute } from "@/src/core/domain/events/sui-event.contracts";
+
+import { baseEventProps } from "../base-props";
 
 export class TransmuteModel extends Model<Transmute> {}
 

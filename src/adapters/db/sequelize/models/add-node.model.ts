@@ -1,6 +1,8 @@
 import { DataTypes, Model, Sequelize } from "sequelize";
-import { baseEventProps } from "../base-props";
+
 import { AddNode } from "@/src/core/domain/events/sui-event.contracts";
+
+import { baseEventProps } from "../base-props";
 
 export class AddNodeModel extends Model<AddNode> {}
 

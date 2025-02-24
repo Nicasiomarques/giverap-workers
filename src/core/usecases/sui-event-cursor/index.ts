@@ -14,8 +14,7 @@ export const fetchLastCursor =
   };
 
 export const saveCursor =
-  (listenerRepository: IListenerStateRepository) =>
-  (cursor: SuiCursor) => {
+  (listenerRepository: IListenerStateRepository) => (cursor: SuiCursor) => {
     if (!cursor) return;
 
     listenerRepository.setLastCursor(cursor);

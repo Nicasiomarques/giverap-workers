@@ -1,9 +1,10 @@
 import { DataTypes, Model, Sequelize } from "sequelize";
 
-import { baseEventProps } from "../base-props";
 import { RemoveNode } from "@/src/core/domain/events/sui-event.contracts";
 
-export class RemoveNodeModel extends Model<RemoveNode>{}
+import { baseEventProps } from "../base-props";
+
+export class RemoveNodeModel extends Model<RemoveNode> {}
 
 export const initRemoveNodeModel = async (sequelize: Sequelize) => {
   RemoveNodeModel.init(

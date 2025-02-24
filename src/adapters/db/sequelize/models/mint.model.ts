@@ -1,7 +1,8 @@
-import { DataTypes, Sequelize, Model } from "sequelize";
+import { DataTypes, Model, Sequelize } from "sequelize";
+
+import { Mint } from "@/src/core/domain/events/sui-event.contracts";
 
 import { baseEventProps } from "../base-props";
-import { Mint } from "@/src/core/domain/events/sui-event.contracts";
 
 export class MintModel extends Model<Mint> {}
 

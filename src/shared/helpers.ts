@@ -3,7 +3,7 @@ import { serverLogger } from "@/src/adapters/logging";
 export const polling = (
   name: string,
   callback: () => Promise<void>,
-  interval: number
+  interval: number,
 ) => {
   let running = false;
 

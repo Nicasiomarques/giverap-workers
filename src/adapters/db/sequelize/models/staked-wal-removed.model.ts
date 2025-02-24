@@ -1,7 +1,8 @@
-import { DataTypes, Sequelize, Model } from "sequelize";
+import { DataTypes, Model, Sequelize } from "sequelize";
+
+import { StakedWalRemoved } from "@/src/core/domain/events/sui-event.contracts";
 
 import { baseEventProps } from "../base-props";
-import { StakedWalRemoved } from "@/src/core/domain/events/sui-event.contracts";
 
 export class StakedWalRemovedModel extends Model<StakedWalRemoved> {}
 
