@@ -30,8 +30,8 @@ export interface GetEvents {
       name: BlizzardEvents;
       client: SuiClient;
       filter?: SuiEventFilter;
-    }
+    },
   ): Promise<EventId>;
 }
 
-export { BlizzardEvents,EventId };
+export { BlizzardEvents, EventId };

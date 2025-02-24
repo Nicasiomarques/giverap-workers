@@ -8,7 +8,7 @@ export const createSuiEventWorker = (suiEventListener: { subscribe: any }) => {
 
   const addSubscription = async <T>(
     eventName: BlizzardEvents,
-    handler: SuiEventHandler<SuiEvent<T>>
+    handler: SuiEventHandler<SuiEvent<T>>,
   ): Promise<void> => {
     if (activeSubscriptions.has(eventName)) {
       serverLogger.warn(`Subscription ${eventName} already exists.`);
