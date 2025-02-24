@@ -1,8 +1,7 @@
 import { DataTypes, Sequelize } from "sequelize";
+import { baseEventProps } from "../base-props";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
-
-export class SyncExchangeRateModel extends BaseEventModel {
+export class SyncExchangeRateModel {
   public lst!: string;
   public wal_epoch!: number;
   public total_wal_value!: number;
@@ -12,6 +11,7 @@ export class SyncExchangeRateModel extends BaseEventModel {
 export const initSyncExchangeRateModel = async (sequelize: Sequelize) => {
   SyncExchangeRateModel.init(
     {
+      ...baseEventProps,
       lst: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -34,6 +34,4 @@ export const initSyncExchangeRateModel = async (sequelize: Sequelize) => {
       tableName: "sync_exchange_rate",
     },
   );
-
-  await initBaseEventModel(sequelize, "sync_exchange_rate");
 };

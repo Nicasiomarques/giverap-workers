@@ -1,8 +1,8 @@
 import { DataTypes, Sequelize } from "sequelize";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
+import { baseEventProps } from "../base-props";
 
-export class FinishSuperAdminTransferModel extends BaseEventModel {
+export class FinishSuperAdminTransferModel {
   public address!: string;
 }
 
@@ -11,6 +11,7 @@ export const initFinishSuperAdminTransferModel = async (
 ) => {
   FinishSuperAdminTransferModel.init(
     {
+      ...baseEventProps,
       address: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -21,6 +22,4 @@ export const initFinishSuperAdminTransferModel = async (
       tableName: "finish_super_admin_transfer",
     },
   );
-
-  await initBaseEventModel(sequelize, "finish_super_admin_transfer");
 };

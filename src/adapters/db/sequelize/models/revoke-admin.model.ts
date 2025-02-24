@@ -1,14 +1,15 @@
 import { DataTypes, Sequelize } from "sequelize";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
+import { baseEventProps } from "../base-props";
 
-export class RevokeAdminModel extends BaseEventModel {
+export class RevokeAdminModel {
   public address!: string;
 }
 
 export const initRevokeAdminModel = async (sequelize: Sequelize) => {
   RevokeAdminModel.init(
     {
+      ...baseEventProps,
       address: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -19,6 +20,4 @@ export const initRevokeAdminModel = async (sequelize: Sequelize) => {
       tableName: "revoke_admin",
     },
   );
-
-  await initBaseEventModel(sequelize, "revoke_admin");
 };

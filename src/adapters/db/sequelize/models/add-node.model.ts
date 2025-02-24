@@ -1,8 +1,7 @@
 import { DataTypes, Sequelize } from "sequelize";
+import { baseEventProps } from "../base-props";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
-
-export class AddNodeModel extends BaseEventModel {
+export class AddNodeModel {
   public node_id!: string;
   public lst!: string;
   public wal_epoch!: number;
@@ -11,6 +10,7 @@ export class AddNodeModel extends BaseEventModel {
 export const initAddNodeModel = async (sequelize: Sequelize) => {
   AddNodeModel.init(
     {
+      ...baseEventProps,
       node_id: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -29,6 +29,4 @@ export const initAddNodeModel = async (sequelize: Sequelize) => {
       tableName: "add_node",
     },
   );
-
-  await initBaseEventModel(sequelize, "add_node");
 };

@@ -1,8 +1,7 @@
 import { DataTypes, Sequelize } from "sequelize";
+import { baseEventProps } from "../base-props";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
-
-export class TransmuteModel extends BaseEventModel {
+export class TransmuteModel {
   public from_lst!: string;
   public to_lst!: string;
   public from_value!: number;
@@ -16,6 +15,7 @@ export class TransmuteModel extends BaseEventModel {
 export const initTransmuteModel = async (sequelize: Sequelize) => {
   TransmuteModel.init(
     {
+      ...baseEventProps,
       from_lst: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -54,7 +54,4 @@ export const initTransmuteModel = async (sequelize: Sequelize) => {
       tableName: "transmute",
     },
   );
-
-  // Inicializa o model base
-  await initBaseEventModel(sequelize, "transmute");
 };

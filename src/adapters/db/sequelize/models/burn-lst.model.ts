@@ -1,8 +1,8 @@
 import { DataTypes, Sequelize } from "sequelize";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
+import { baseEventProps } from "../base-props";
 
-export class BurnLstModel extends BaseEventModel {
+export class BurnLstModel {
   public lst!: string;
   public wal_value!: number;
   public lst_value!: number;
@@ -14,6 +14,7 @@ export class BurnLstModel extends BaseEventModel {
 export const initBurnLstModel = async (sequelize: Sequelize) => {
   BurnLstModel.init(
     {
+      ...baseEventProps,
       lst: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -44,6 +45,4 @@ export const initBurnLstModel = async (sequelize: Sequelize) => {
       tableName: "burn_lst",
     },
   );
-
-  await initBaseEventModel(sequelize, "burn_lst");
 };

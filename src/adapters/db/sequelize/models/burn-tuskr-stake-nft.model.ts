@@ -1,8 +1,8 @@
 import { DataTypes, Sequelize } from "sequelize";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
+import { baseEventProps } from "../base-props";
 
-export class BurnTuskrStakeNFTModel extends BaseEventModel {
+export class BurnTuskrStakeNFTModel {
   public node_id!: string;
   public lst!: string;
   public wal_epoch!: number;
@@ -15,6 +15,7 @@ export class BurnTuskrStakeNFTModel extends BaseEventModel {
 export const initBurnTuskrStakeNFTModel = async (sequelize: Sequelize) => {
   BurnTuskrStakeNFTModel.init(
     {
+      ...baseEventProps,
       node_id: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -49,6 +50,4 @@ export const initBurnTuskrStakeNFTModel = async (sequelize: Sequelize) => {
       tableName: "burn_tuskr_stake_nft",
     },
   );
-
-  await initBaseEventModel(sequelize, "burn_tuskr_stake_nft");
 };

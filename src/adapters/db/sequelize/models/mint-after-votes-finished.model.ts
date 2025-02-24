@@ -1,8 +1,8 @@
 import { DataTypes, Sequelize } from "sequelize";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
+import { baseEventProps } from "../base-props";
 
-export class MintAfterVotesFinishedModel extends BaseEventModel {
+export class MintAfterVotesFinishedModel {
   public wal_value!: number;
   public fee!: number;
   public protocol_fee!: number;
@@ -16,6 +16,7 @@ export class MintAfterVotesFinishedModel extends BaseEventModel {
 export const initMintAfterVotesFinishedModel = async (sequelize: Sequelize) => {
   MintAfterVotesFinishedModel.init(
     {
+      ...baseEventProps,
       wal_value: {
         type: DataTypes.BIGINT,
         allowNull: false,
@@ -54,7 +55,4 @@ export const initMintAfterVotesFinishedModel = async (sequelize: Sequelize) => {
       tableName: "mint_after_votes_finished",
     },
   );
-
-  // Inicializa o model base
-  await initBaseEventModel(sequelize, "mint_after_votes_finished");
 };

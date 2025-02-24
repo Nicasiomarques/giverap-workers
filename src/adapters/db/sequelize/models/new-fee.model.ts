@@ -1,8 +1,8 @@
 import { DataTypes, Sequelize } from "sequelize";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
+import { baseEventProps } from "../base-props";
 
-export class NewFeeModel extends BaseEventModel {
+export class NewFeeModel {
   public lst!: string;
   public mint!: number;
   public burn!: number;
@@ -14,6 +14,7 @@ export class NewFeeModel extends BaseEventModel {
 export const initNewFeeModel = async (sequelize: Sequelize) => {
   NewFeeModel.init(
     {
+      ...baseEventProps,
       lst: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -44,6 +45,4 @@ export const initNewFeeModel = async (sequelize: Sequelize) => {
       tableName: "new_fee",
     },
   );
-
-  await initBaseEventModel(sequelize, "new_fee");
 };

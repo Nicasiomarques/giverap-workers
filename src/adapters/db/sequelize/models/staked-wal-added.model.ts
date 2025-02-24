@@ -1,8 +1,8 @@
 import { DataTypes, Sequelize } from "sequelize";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
+import { baseEventProps } from "../base-props";
 
-export class StakedWalAddedModel extends BaseEventModel {
+export class StakedWalAddedModel {
   public node_id!: string;
   public lst!: string;
   public staked_wal!: string;
@@ -16,6 +16,7 @@ export class StakedWalAddedModel extends BaseEventModel {
 export const initStakedWalAddedModel = async (sequelize: Sequelize) => {
   StakedWalAddedModel.init(
     {
+      ...baseEventProps,
       node_id: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -54,6 +55,4 @@ export const initStakedWalAddedModel = async (sequelize: Sequelize) => {
       tableName: "staked_wal_added",
     },
   );
-
-  await initBaseEventModel(sequelize, "staked_wal_added");
 };

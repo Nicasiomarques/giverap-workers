@@ -1,8 +1,7 @@
 import { DataTypes, Sequelize } from "sequelize";
+import { baseEventProps } from "../base-props";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
-
-export class UnpauseModel extends BaseEventModel {
+export class UnpauseModel {
   public typeName!: string;
   public value!: number;
 }
@@ -10,6 +9,7 @@ export class UnpauseModel extends BaseEventModel {
 export const initUnpauseModel = async (sequelize: Sequelize) => {
   UnpauseModel.init(
     {
+      ...baseEventProps,
       typeName: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -24,6 +24,4 @@ export const initUnpauseModel = async (sequelize: Sequelize) => {
       tableName: "unpause",
     },
   );
-
-  await initBaseEventModel(sequelize, "unpause");
 };

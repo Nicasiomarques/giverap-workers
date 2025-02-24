@@ -1,8 +1,8 @@
 import { DataTypes, Sequelize } from "sequelize";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
+import { baseEventProps } from "../base-props";
 
-export class NewLSTModel extends BaseEventModel {
+export class NewLSTModel {
   public lst!: string;
   public inner_state!: string;
   public state!: string;
@@ -13,6 +13,7 @@ export class NewLSTModel extends BaseEventModel {
 export const initNewLSTModel = async (sequelize: Sequelize) => {
   NewLSTModel.init(
     {
+      ...baseEventProps,
       lst: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -39,6 +40,4 @@ export const initNewLSTModel = async (sequelize: Sequelize) => {
       tableName: "new_lst",
     },
   );
-
-  await initBaseEventModel(sequelize, "new_lst");
 };

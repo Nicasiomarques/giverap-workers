@@ -1,8 +1,8 @@
 import { DataTypes, Sequelize } from "sequelize";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
+import { baseEventProps } from "../base-props";
 
-export class RemoveNodeModel extends BaseEventModel {
+export class RemoveNodeModel {
   public node_id!: string;
   public lst!: string;
   public wal_epoch!: number;
@@ -11,6 +11,7 @@ export class RemoveNodeModel extends BaseEventModel {
 export const initRemoveNodeModel = async (sequelize: Sequelize) => {
   RemoveNodeModel.init(
     {
+      ...baseEventProps,
       node_id: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -29,6 +30,4 @@ export const initRemoveNodeModel = async (sequelize: Sequelize) => {
       tableName: "remove_node",
     },
   );
-
-  await initBaseEventModel(sequelize, "remove_node");
 };

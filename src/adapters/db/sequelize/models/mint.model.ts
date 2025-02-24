@@ -1,8 +1,8 @@
 import { DataTypes, Sequelize } from "sequelize";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
+import { baseEventProps } from "../base-props";
 
-export class MintModel extends BaseEventModel {
+export class MintModel {
   public wal_value!: number;
   public lst_value!: number;
   public fee!: number;
@@ -15,6 +15,7 @@ export class MintModel extends BaseEventModel {
 export const initMintModel = async (sequelize: Sequelize) => {
   MintModel.init(
     {
+      ...baseEventProps,
       wal_value: {
         type: DataTypes.BIGINT,
         allowNull: false,
@@ -49,7 +50,4 @@ export const initMintModel = async (sequelize: Sequelize) => {
       tableName: "mint",
     },
   );
-
-  // Inicializa o model base
-  await initBaseEventModel(sequelize, "mint");
 };

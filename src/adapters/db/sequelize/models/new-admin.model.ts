@@ -1,14 +1,15 @@
 import { DataTypes, Sequelize } from "sequelize";
 
-import { BaseEventModel, initBaseEventModel } from "./base-event.model";
+import { baseEventProps } from "../base-props";
 
-export class NewAdminModel extends BaseEventModel {
+export class NewAdminModel {
   public address!: string;
 }
 
 export const initNewAdminModel = async (sequelize: Sequelize) => {
   NewAdminModel.init(
     {
+      ...baseEventProps,
       address: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -19,7 +20,4 @@ export const initNewAdminModel = async (sequelize: Sequelize) => {
       tableName: "new_admin",
     },
   );
-
-  // Inicializa o model base
-  await initBaseEventModel(sequelize, "new_admin");
 };
