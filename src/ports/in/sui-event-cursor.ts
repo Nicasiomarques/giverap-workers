@@ -11,7 +11,7 @@ export namespace SuiEventCursor {
   export type Response = {
     fetchLastCursor: (name: BlizzardEvents) => Promise<SuiCursor>;
     saveCursor: (
-      cursor: Omit<SuiCursor, "type"> & { name: BlizzardEvents }
+      cursor: Omit<SuiCursor, "type"> & { name: BlizzardEvents },
     ) => void;
   };
 }

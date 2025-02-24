@@ -11,7 +11,7 @@ export const setLastCursor = (cursor: SuiCursor) =>
     if (error.name === "SequelizeUniqueConstraintError") {
       serverLogger.warn(
         "[ListenerStateRepository]: Ignored duplicated record:",
-        error.message
+        error.message,
       );
       return;
     }
