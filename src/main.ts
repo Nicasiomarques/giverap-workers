@@ -30,6 +30,9 @@ const startWorker = async () => {
     initSuiEventListener();
   } catch (error) {
     serverLogger.error("Application failed to start:", error);
+    if (error instanceof Error) {
+      serverLogger.error("[startWorker]: ", error.stack);
+    }
     process.exit(1);
   }
 };

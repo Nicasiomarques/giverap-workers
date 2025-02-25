@@ -61,7 +61,7 @@ export const initSequelizeDatabase = async () => {
     await initStakedWalAddedModel(sequelize);
     await initStakedWalRemovedModel(sequelize);
     await initStateModel(sequelize);
-    await sequelize.sync({ alter: true });
+    //await sequelize.sync({ alter: true });
   } catch (error) {
     serverLogger.error("Unable to connect to the database:", error);
     throw error;
@@ -76,6 +76,9 @@ export const closeSequelizeConnection = async () => {
     await sequelize.close();
     serverLogger.info("Sequelize connection closed successfully.");
   } catch (error) {
+    if (error instanceof Error) {
+      serverLogger.error("[closeSequelizeConnection]: ", error.stack);
+    }
     serverLogger.error("Error while closing Sequelize connection:", error);
     throw error;
   }

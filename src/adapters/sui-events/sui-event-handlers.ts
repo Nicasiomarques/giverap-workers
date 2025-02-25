@@ -23,8 +23,11 @@ const createEventHandler = (
       await handler.handler(handledPayload);
     } catch (error) {
       serverLogger.error(
-        `Fail handling event ${eventName} ${JSON.stringify(handledPayload, null, 2)}: ${error}\n\n`,
+        `[createEventHandler]: Fail handling event ${eventName} ${JSON.stringify(handledPayload, null, 2)}: ${error}\n\n`,
       );
+      if (error instanceof Error) {
+        serverLogger.error("[startWorker]: ", error.stack);
+      }
       throw error;
     }
   },

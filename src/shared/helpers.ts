@@ -19,6 +19,10 @@ export const polling = (
       await callback();
     } catch (error) {
       serverLogger.error(`Error on polling ${name} ${JSON.stringify(error)}`);
+      if (error instanceof Error) {
+        serverLogger.error("[startWorker]: ", error.stack);
+      }
+      throw error;
     } finally {
       running = false;
     }

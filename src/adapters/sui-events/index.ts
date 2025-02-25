@@ -18,6 +18,9 @@ export const initSuiEventListener = async () => {
     });
     serverLogger.info("Event worker initialized and running.");
   } catch (error) {
+    if (error instanceof Error) {
+      serverLogger.error("[initSuiEventListener]: ", error.stack);
+    }
     serverLogger.error("Failed to initialize event worker:", error);
     throw error;
   }
