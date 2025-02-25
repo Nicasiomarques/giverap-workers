@@ -41,10 +41,11 @@ startWorker();
 
 process.on("uncaughtException", (err) => {
   serverLogger.error("Fatal: unhandled exception:", err);
-  process.exit(1);
+
+  //process.exit(1);
 });
 
 process.on("unhandledRejection", (reason, promise) => {
   serverLogger.error("Fatal: unhandled rejection:", { reason, promise });
-  process.exit(1);
+  //process.exit(1);
 });
