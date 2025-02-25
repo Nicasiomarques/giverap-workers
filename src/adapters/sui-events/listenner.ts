@@ -44,8 +44,11 @@ export const createSubscribe =
         const cursor = await suiEventCursor.fetchLastCursor(name);
 
         const nextCursor = await getEvents(
-          async (events) =>
-            events.forEach((event) => handler(intoSuiEvent<T>(event))),
+          async (events) => {
+            for (const event of events) {
+              await handler(intoSuiEvent<T>(event));
+            }
+          },
           { name, limit: 1, client, cursor },
         );
 

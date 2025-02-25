@@ -7,6 +7,7 @@ import {
 import { StateModel } from "../models/state.model";
 
 export const setLastCursor = (cursor: SuiCursor) => {
+  console.warn("[setLastCursor]: ", cursor);
   StateModel.upsert(cursor).catch((error) => {
     if (error.name === "SequelizeUniqueConstraintError") {
       serverLogger.warn(
@@ -24,7 +25,11 @@ export const getLastCursor = async (
 ): Promise<SuiCursor | null> => {
   const lastCursor = await StateModel.findOne({ where: { type } });
   if (!lastCursor) return null;
-  return lastCursor as unknown as SuiCursor;
+  return {
+    eventSeq: lastCursor.dataValues.eventSeq,
+    txDigest: lastCursor.dataValues.txDigest,
+    type: lastCursor.dataValues.type,
+  };
 };
 
 export const listenerStateRepository: IListenerStateRepository = {
