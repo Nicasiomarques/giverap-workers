@@ -30,7 +30,7 @@ export const initSequelizeDatabase = async () => {
   serverLogger.info("Initializing Sequelize instance...");
   sequelize = new Sequelize(process.env.DATABASE_URL, {
     dialect: "postgres",
-    logging: (msg) => serverLogger.debug(msg),
+    logging: false,
     pool: {
       max: 10,
       min: 0,
