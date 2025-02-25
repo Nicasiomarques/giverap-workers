@@ -6,7 +6,7 @@ import {
 
 import { StateModel } from "../models/state.model";
 
-export const setLastCursor = (cursor: SuiCursor) =>
+export const setLastCursor = (cursor: SuiCursor) => {
   StateModel.upsert(cursor).catch((error) => {
     if (error.name === "SequelizeUniqueConstraintError") {
       serverLogger.warn(
@@ -17,6 +17,7 @@ export const setLastCursor = (cursor: SuiCursor) =>
     }
     throw error;
   });
+};
 
 export const getLastCursor = async (
   type: string,

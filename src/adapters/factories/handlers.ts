@@ -2,47 +2,58 @@ import * as Models from "@/src/adapters/db/sequelize/models";
 import { createEventHandler } from "@/src/adapters/factories/event-handler-factory";
 import * as Mappers from "@/src/ports/in/handlers";
 import { mapUnpauseToDomain } from "@/src/ports/in/handlers/unpause";
-import { defaultEventWrapper as defaultMapper } from "@/src/shared/mapper-helpers";
 
 export const eventHandlers = {
   StartSuperAdminTransfer: createEventHandler(
     Models.StartSuperAdminTransferModel,
-    defaultMapper,
+    Mappers.mapStartSuperAdminTransferToDomain,
   ),
   FinishSuperAdminTransfer: createEventHandler(
     Models.FinishSuperAdminTransferModel,
-    defaultMapper,
+    Mappers.mapFinishSuperAdminTransferToDomain,
   ),
   NewAdmin: createEventHandler(
     Models.NewAdminModel,
     Mappers.mapNewAdminToDomain,
   ),
-  RevokeAdmin: createEventHandler(Models.RevokeAdminModel, defaultMapper),
+  RevokeAdmin: createEventHandler(
+    Models.RevokeAdminModel,
+    Mappers.mapRevokeAdminToDomain,
+  ),
   NewLST: createEventHandler(Models.NewLSTModel, Mappers.mapNewLSTToDomain),
-  Mint: createEventHandler(Models.MintModel, defaultMapper),
+  Mint: createEventHandler(Models.MintModel, Mappers.mapMintToDomain),
   MintAfterVotesFinished: createEventHandler(
     Models.MintAfterVotesFinishedModel,
-    defaultMapper,
+    Mappers.mapMintAfterVotesFinishedToDomain,
   ),
   BurnTuskrStakeNFT: createEventHandler(
     Models.BurnTuskrStakeNFTModel,
-    defaultMapper,
+    Mappers.mapBurnTuskrStakeNFTToDomain,
   ),
-  BurnLst: createEventHandler(Models.BurnLstModel, defaultMapper),
-  Transmute: createEventHandler(Models.TransmuteModel, defaultMapper),
+  BurnLst: createEventHandler(Models.BurnLstModel, Mappers.mapBurnLstToDomain),
+  Transmute: createEventHandler(
+    Models.TransmuteModel,
+    Mappers.mapTransmuteToDomain,
+  ),
   Pause: createEventHandler(Models.PauseModel, Mappers.mapPauseToDomain),
   Unpause: createEventHandler(Models.UnpauseModel, mapUnpauseToDomain),
   NewFee: createEventHandler(Models.NewFeeModel, Mappers.mapNewFeeToDomain),
   AddNode: createEventHandler(Models.AddNodeModel, Mappers.mapAddNodeToDomain),
-  RemoveNode: createEventHandler(Models.RemoveNodeModel, defaultMapper),
+  RemoveNode: createEventHandler(
+    Models.RemoveNodeModel,
+    Mappers.mapRemoveNodeToDomain,
+  ),
   SyncExchangeRate: createEventHandler(
     Models.SyncExchangeRateModel,
-    defaultMapper,
+    Mappers.mapSyncExchangeRateToDomain,
   ),
-  StakedWalAdded: createEventHandler(Models.StakedWalAddedModel, defaultMapper),
+  StakedWalAdded: createEventHandler(
+    Models.StakedWalAddedModel,
+    Mappers.mapStakedWalAddedToDomain,
+  ),
   StakedWalRemoved: createEventHandler(
     Models.StakedWalRemovedModel,
-    defaultMapper,
+    Mappers.mapStakedWalRemovedToDomain,
   ),
 };
 

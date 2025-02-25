@@ -14,12 +14,20 @@ export const mapUniqueProps = ({
   eventSeq,
 });
 
-export const defaultEventWrapper = <T, R = T>(
+export const defaultEventWrapper = <
+  T extends { lst?: { name: string } },
+  R = T,
+>(
   event: SuiEvent<Raw<T>>,
   mapper?: (pos0: T) => R,
 ): R & UniqueProps => {
   const mappedData = mapper ? mapper(event.pos0) : (event.pos0 as unknown as R);
-  return { ...mapUniqueProps(event), ...mappedData } as R & UniqueProps;
+
+  return {
+    ...mappedData,
+    ...mapUniqueProps(event),
+    ...(event.pos0?.lst ? { lst: event.pos0.lst.name } : {}),
+  };
 };
 
 export const defaultMapper = <T>(event: SuiEvent<Raw<T>>): T & UniqueProps =>
