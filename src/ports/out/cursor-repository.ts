@@ -1,7 +1,7 @@
-export type SuiCursor = {
+import { EventId } from "@mysten/sui/client";
+
+export type SuiCursor = EventId & {
   type: string;
-  eventSeq: string;
-  txDigest: string;
 };
 
 export interface IListenerStateRepository {

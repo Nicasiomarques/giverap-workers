@@ -9,10 +9,10 @@ import { BlizzardEvents } from "../../domain/events";
 
 export const fetchLastCursor =
   (listenerRepository: IListenerStateRepository) =>
-  async (name: BlizzardEvents) => {
+  (name: BlizzardEvents): Promise<SuiCursor | null> => {
     const type = getEventTypeByName(name);
-    const lastCursor = await listenerRepository.getLastCursor(type);
-    return lastCursor;
+
+    return listenerRepository.getLastCursor(type);
   };
 
 export const saveCursor =

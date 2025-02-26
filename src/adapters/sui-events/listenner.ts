@@ -14,13 +14,13 @@ import { getEventTypeByName, intoSuiEvent } from "./sui-events.utils";
 
 export const getEvents: GetEvents = async (
   callback,
-  { client, filter, cursor, name, limit },
+  { client, filter, cursor, name, limit }
 ) => {
   const { hasNextPage, data, nextCursor } = await client.queryEvents({
-    query: { MoveEventType: getEventTypeByName(name), ...filter },
-    limit: limit ?? 50,
-    order: "ascending",
+    limit,
     cursor,
+    order: "ascending",
+    query: { MoveEventType: getEventTypeByName(name), ...filter },
   });
 
   if (data.length) await callback(data);
@@ -28,15 +28,15 @@ export const getEvents: GetEvents = async (
   serverLogger.info(`Processing on ${name}: ${data.length}`);
 
   return hasNextPage
-    ? getEvents(callback, { name, client, filter, cursor: nextCursor })
-    : nextCursor;
+    ? getEvents(callback, { name, client, filter, cursor: nextCursor ?? null })
+    : (nextCursor ?? null);
 };
 
 export const createSubscribe =
   (suiEventCursor: SuiEventCursor.Response, client = makeSuiClient()) =>
   <T>(
     name: BlizzardEvents,
-    handler: SuiEventHandler<SuiEvent<T>>,
+    handler: SuiEventHandler<SuiEvent<T>>
   ): Unsubscribe =>
     polling(
       `sui-events-${name}`,
@@ -45,26 +45,27 @@ export const createSubscribe =
 
         const nextCursor = await getEvents(
           async (events) => {
-            for (const event of events) {
-              await handler(intoSuiEvent<T>(event));
-            }
+            for (const event of events) await handler(intoSuiEvent<T>(event));
           },
-          { name, limit: 1, client, cursor },
+          {
+            name,
+            client,
+            cursor,
+            limit: Number(process.env.LISTENER_LIMIT ?? 50),
+          }
         );
 
-        if (nextCursor) {
+        if (nextCursor)
           suiEventCursor.saveCursor({
+            ...nextCursor,
             type: getEventTypeByName(name),
-            eventSeq: nextCursor.eventSeq,
-            txDigest: nextCursor.txDigest,
           });
-        }
       },
-      Number(process.env.EVENTS_POLL_INTERVAL!),
+      Number(process.env.EVENTS_POLL_INTERVAL!)
     );
 
 export const createSuiEventListener = (
-  suiEventCursor: SuiEventCursor.Response,
+  suiEventCursor: SuiEventCursor.Response
 ) => ({
   subscribe: createSubscribe(suiEventCursor),
 });

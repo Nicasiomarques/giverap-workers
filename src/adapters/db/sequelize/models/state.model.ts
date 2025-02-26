@@ -1,8 +1,10 @@
 import { DataTypes, Model, Sequelize } from "sequelize";
 
+import { SuiCursor } from "@/src/ports/out/cursor-repository";
+
 import { baseEventProps } from "../base-props";
 
-export class StateModel extends Model {}
+export class StateModel extends Model<SuiCursor> {}
 
 export const initStateModel = async (sequelize: Sequelize) => {
   StateModel.init(
@@ -17,6 +19,6 @@ export const initStateModel = async (sequelize: Sequelize) => {
     {
       sequelize,
       tableName: "state",
-    },
+    }
   );
 };

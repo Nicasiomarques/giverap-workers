@@ -9,7 +9,7 @@ export interface SuiEventCursor {
 export namespace SuiEventCursor {
   export type Argument = IListenerStateRepository;
   export type Response = {
-    fetchLastCursor: (name: BlizzardEvents) => Promise<SuiCursor>;
+    fetchLastCursor: (name: BlizzardEvents) => Promise<SuiCursor | null>;
     saveCursor: (cursor: SuiCursor) => void;
   };
 }

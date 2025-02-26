@@ -26,12 +26,12 @@ export interface GetEvents {
     callback: (events: Array<MystenSuiEvent>) => Promise<void>,
     options: {
       limit?: number;
-      cursor?: EventId;
-      name: BlizzardEvents;
       client: SuiClient;
+      name: BlizzardEvents;
+      cursor: EventId | null;
       filter?: SuiEventFilter;
-    },
-  ): Promise<EventId>;
+    }
+  ): Promise<EventId | null>;
 }
 
 export { BlizzardEvents, EventId };

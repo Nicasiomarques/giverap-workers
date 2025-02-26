@@ -22,13 +22,16 @@ import { initSyncExchangeRateModel } from "./models/sync-exchange-rate.model";
 import { initTransmuteModel } from "./models/trans-mute.model";
 import { initUnpauseModel } from "./models/unpause.model";
 
+const DATABASE_URL = process.env.DATABASE_URL;
 export let sequelize: Sequelize | null = null;
 
 export const initSequelizeDatabase = async () => {
   if (sequelize) return sequelize;
 
+  if (!DATABASE_URL) throw new Error("No Database Url set");
+
   serverLogger.info("Initializing Sequelize instance...");
-  sequelize = new Sequelize(process.env.DATABASE_URL, {
+  sequelize = new Sequelize(DATABASE_URL, {
     dialect: "postgres",
     logging: false,
     pool: {

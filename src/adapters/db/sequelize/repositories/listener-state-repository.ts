@@ -1,4 +1,3 @@
-import { serverLogger } from "@/src/adapters/logging";
 import {
   IListenerStateRepository,
   SuiCursor,
@@ -6,28 +5,19 @@ import {
 
 import { StateModel } from "../models/state.model";
 
-export const setLastCursor = (cursor: SuiCursor) => {
-  StateModel.upsert(cursor).catch((error) => {
-    if (error.name === "SequelizeUniqueConstraintError") {
-      serverLogger.warn(
-        "[ListenerStateRepository]: Ignored duplicated record:",
-        error.message,
-      );
-      return;
-    }
-    throw error;
-  });
-};
+export const setLastCursor = (cursor: SuiCursor) => StateModel.upsert(cursor);
 
 export const getLastCursor = async (
-  type: string,
+  type: string
 ): Promise<SuiCursor | null> => {
   const lastCursor = await StateModel.findOne({ where: { type } });
+
   if (!lastCursor) return null;
+
   return {
-    eventSeq: lastCursor.dataValues.eventSeq,
-    txDigest: lastCursor.dataValues.txDigest,
-    type: lastCursor.dataValues.type,
+    type: lastCursor.getDataValue('type'),
+    eventSeq: lastCursor.getDataValue('eventSeq'),
+    txDigest: lastCursor.getDataValue('txDigest'),
   };
 };
 
