@@ -15,4 +15,4 @@ export * from "./staked-wal-removed";
 export * from "./staked-waladded";
 export * from "./start-super-admin-transfer";
 export * from "./sync-exchange-rate";
-export * from "./trans-mute";
+export * from "./transmute";
