@@ -38,10 +38,6 @@ export const initMintAfterVotesFinishedModel = async (sequelize: Sequelize) => {
         type: DataTypes.INTEGER,
         allowNull: false,
       },
-      nft_id: {
-        type: DataTypes.STRING,
-        allowNull: false,
-      },
     },
     {
       sequelize,

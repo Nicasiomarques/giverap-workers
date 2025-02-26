@@ -26,9 +26,9 @@ export const eventHandlers = {
     Models.MintAfterVotesFinishedModel,
     Mappers.mapMintAfterVotesFinishedToDomain,
   ),
-  BurnTuskrStakeNFT: createEventHandler(
-    Models.BurnTuskrStakeNFTModel,
-    Mappers.mapBurnTuskrStakeNFTToDomain,
+  BurnBlizzardStakeNFT: createEventHandler(
+    Models.BurnBlizzardStakeNFTModel,
+    Mappers.mapBurnBlizzardStakeNFTToDomain,
   ),
   BurnLst: createEventHandler(Models.BurnLstModel, Mappers.mapBurnLstToDomain),
   Transmute: createEventHandler(

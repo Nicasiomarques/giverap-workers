@@ -4,7 +4,7 @@ import { serverLogger } from "@/src/adapters/logging";
 
 import { initAddNodeModel } from "./models/add-node.model";
 import { initBurnLstModel } from "./models/burn-lst.model";
-import { initBurnTuskrStakeNFTModel } from "./models/burn-tuskr-stake-nft.model";
+import { initBurnBlizzardStakeNFTModel } from "./models/burn-tuskr-stake-nft.model";
 import { initFinishSuperAdminTransferModel } from "./models/finish-super-admin-transfer.model";
 import { initMintModel } from "./models/mint.model";
 import { initMintAfterVotesFinishedModel } from "./models/mint-after-votes-finished.model";
@@ -49,7 +49,7 @@ export const initSequelizeDatabase = async () => {
     await initNewLSTModel(sequelize);
     await initMintModel(sequelize);
     await initMintAfterVotesFinishedModel(sequelize);
-    await initBurnTuskrStakeNFTModel(sequelize);
+    await initBurnBlizzardStakeNFTModel(sequelize);
     await initBurnLstModel(sequelize);
     await initTransmuteModel(sequelize);
     await initPauseModel(sequelize);

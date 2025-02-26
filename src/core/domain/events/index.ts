@@ -2,7 +2,7 @@ export enum BlizzardEvents {
   FinishSuperAdminTransfer = "FinishSuperAdminTransfer",
   StartSuperAdminTransfer = "StartSuperAdminTransfer",
   MintAfterVotesFinished = "MintAfterVotesFinished",
-  BurnTuskrStakeNFT = "BurnTuskrStakeNFT",
+  BurnBlizzardStakeNFT = "BurnBlizzardStakeNFT",
   SyncExchangeRate = "SyncExchangeRate",
   StakedWalRemoved = "StakedWalRemoved",
   StakedWalAdded = "StakedWalAdded",

@@ -1,13 +1,13 @@
 import { DataTypes, Model, Sequelize } from "sequelize";
 
-import { BurnTuskrStakeNFT } from "@/src/core/domain/events/sui-event.contracts";
+import { BurnBlizzardStakeNFT } from "@/src/core/domain/events/sui-event.contracts";
 
 import { baseEventProps } from "../base-props";
 
-export class BurnTuskrStakeNFTModel extends Model<BurnTuskrStakeNFT> {}
+export class BurnBlizzardStakeNFTModel extends Model<BurnBlizzardStakeNFT> {}
 
-export const initBurnTuskrStakeNFTModel = async (sequelize: Sequelize) => {
-  BurnTuskrStakeNFTModel.init(
+export const initBurnBlizzardStakeNFTModel = async (sequelize: Sequelize) => {
+  BurnBlizzardStakeNFTModel.init(
     {
       ...baseEventProps,
       node_id: {
@@ -32,10 +32,6 @@ export const initBurnTuskrStakeNFTModel = async (sequelize: Sequelize) => {
       },
       lst_value: {
         type: DataTypes.BIGINT,
-        allowNull: false,
-      },
-      nft_id: {
-        type: DataTypes.STRING,
         allowNull: false,
       },
     },

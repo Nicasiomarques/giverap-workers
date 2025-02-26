@@ -41,17 +41,15 @@ export interface MintAfterVotesFinished {
   lst: string;
   wal_epoch: number;
   activation_epoch: number;
-  nft_id: string;
 }
 
-export interface BurnTuskrStakeNFT {
+export interface BurnBlizzardStakeNFT {
   node_id: string;
   lst: string;
   wal_epoch: number;
   activation_epoch: number;
   wal_value: number;
   lst_value: number;
-  nft_id: string;
 }
 
 export interface BurnLst {
@@ -142,7 +140,7 @@ export type TSUIEvent =
   | NewLST
   | Mint
   | MintAfterVotesFinished
-  | BurnTuskrStakeNFT
+  | BurnBlizzardStakeNFT
   | BurnLst
   | Transmute
   | Pause

@@ -1,6 +1,6 @@
 export { AddNodeModel } from "./add-node.model";
 export { BurnLstModel } from "./burn-lst.model";
-export { BurnTuskrStakeNFTModel } from "./burn-tuskr-stake-nft.model";
+export { BurnBlizzardStakeNFTModel } from "./burn-tuskr-stake-nft.model";
 export { FinishSuperAdminTransferModel } from "./finish-super-admin-transfer.model";
 export { MintModel } from "./mint.model";
 export { MintAfterVotesFinishedModel } from "./mint-after-votes-finished.model";
