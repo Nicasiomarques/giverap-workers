@@ -19,6 +19,6 @@ export const initStateModel = async (sequelize: Sequelize) => {
     {
       sequelize,
       tableName: "state",
-    }
+    },
   );
 };

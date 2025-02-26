@@ -30,7 +30,7 @@ export interface GetEvents {
       name: BlizzardEvents;
       cursor: EventId | null;
       filter?: SuiEventFilter;
-    }
+    },
   ): Promise<EventId | null>;
 }
 

@@ -8,16 +8,16 @@ import { StateModel } from "../models/state.model";
 export const setLastCursor = (cursor: SuiCursor) => StateModel.upsert(cursor);
 
 export const getLastCursor = async (
-  type: string
+  type: string,
 ): Promise<SuiCursor | null> => {
   const lastCursor = await StateModel.findOne({ where: { type } });
 
   if (!lastCursor) return null;
 
   return {
-    type: lastCursor.getDataValue('type'),
-    eventSeq: lastCursor.getDataValue('eventSeq'),
-    txDigest: lastCursor.getDataValue('txDigest'),
+    type: lastCursor.getDataValue("type"),
+    eventSeq: lastCursor.getDataValue("eventSeq"),
+    txDigest: lastCursor.getDataValue("txDigest"),
   };
 };
 
