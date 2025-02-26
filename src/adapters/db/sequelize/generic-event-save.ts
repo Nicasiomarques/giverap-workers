@@ -9,7 +9,7 @@ export const genericEventSave =
       if (error.name === "SequelizeUniqueConstraintError") {
         serverLogger.warn(
           `[genericEventSave]: [${Model.name}] Record Ignored: `,
-          error
+          error,
         );
         return;
       }
