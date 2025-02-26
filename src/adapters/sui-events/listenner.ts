@@ -14,7 +14,7 @@ import { getEventTypeByName, intoSuiEvent } from "./sui-events.utils";
 
 export const getEvents: GetEvents = async (
   callback,
-  { client, filter, cursor, name, limit },
+  { client, filter, cursor, name, limit }
 ) => {
   const { hasNextPage, data, nextCursor } = await client.queryEvents({
     limit,
@@ -36,7 +36,7 @@ export const createSubscribe =
   (suiEventCursor: SuiEventCursor.Response, client = makeSuiClient()) =>
   <T>(
     name: BlizzardEvents,
-    handler: SuiEventHandler<SuiEvent<T>>,
+    handler: SuiEventHandler<SuiEvent<T>>
   ): Unsubscribe =>
     polling(
       `sui-events-${name}`,
@@ -52,7 +52,7 @@ export const createSubscribe =
             client,
             cursor,
             limit: Number(process.env.LISTENER_LIMIT ?? 50),
-          },
+          }
         );
 
         if (nextCursor)
@@ -61,11 +61,11 @@ export const createSubscribe =
             type: getEventTypeByName(name),
           });
       },
-      Number(process.env.EVENTS_POLL_INTERVAL!),
+      Number(process.env.EVENTS_POLL_INTERVAL!)
     );
 
 export const createSuiEventListener = (
-  suiEventCursor: SuiEventCursor.Response,
+  suiEventCursor: SuiEventCursor.Response
 ) => ({
   subscribe: createSubscribe(suiEventCursor),
 });

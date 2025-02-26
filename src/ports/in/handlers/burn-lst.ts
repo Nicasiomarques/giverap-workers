@@ -12,6 +12,7 @@ export const mapBurnLstToDomain = (event: SuiEvent<RawBurnLst>): BurnLst => ({
   ...defaultMapper(event),
   lst: getAndNormalizeTypeName(event.pos0.lst),
 });
+
 export interface THandleBurnLst {
   (event: BurnLst): void;
 }

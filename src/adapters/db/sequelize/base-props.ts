@@ -9,5 +9,6 @@ export const baseEventProps = {
   eventSeq: {
     type: DataTypes.STRING,
     allowNull: false,
+    primaryKey: true,
   },
 };

@@ -14,5 +14,5 @@ export { StakedWalAddedModel } from "./staked-wal-added.model";
 export { StakedWalRemovedModel } from "./staked-wal-removed.model";
 export { StartSuperAdminTransferModel } from "./start-super-admin-transfer.model";
 export { SyncExchangeRateModel } from "./sync-exchange-rate.model";
-export { TransmuteModel } from "./trans-mute.model";
+export { TransmuteModel } from "./transmute.model";
 export { UnpauseModel } from "./unpause.model";

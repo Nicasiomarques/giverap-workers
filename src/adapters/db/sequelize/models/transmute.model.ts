@@ -46,6 +46,6 @@ export const initTransmuteModel = async (sequelize: Sequelize) => {
     {
       sequelize,
       tableName: "transmute",
-    },
+    }
   );
 };

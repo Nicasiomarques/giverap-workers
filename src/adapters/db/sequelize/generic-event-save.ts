@@ -7,7 +7,10 @@ export const genericEventSave =
   async (data: any) => {
     await Model.create(data).catch((error) => {
       if (error.name === "SequelizeUniqueConstraintError") {
-        serverLogger.warn("[genericEventSave]: Record Ignored:", error.message);
+        serverLogger.warn(
+          `[genericEventSave]: [${Model.name}] Record Ignored: `,
+          error
+        );
         return;
       }
       throw error;

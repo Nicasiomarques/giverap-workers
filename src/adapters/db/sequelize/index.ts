@@ -19,7 +19,7 @@ import { initStakedWalRemovedModel } from "./models/staked-wal-removed.model";
 import { initStartSuperAdminTransferModel } from "./models/start-super-admin-transfer.model";
 import { initStateModel } from "./models/state.model";
 import { initSyncExchangeRateModel } from "./models/sync-exchange-rate.model";
-import { initTransmuteModel } from "./models/trans-mute.model";
+import { initTransmuteModel } from "./models/transmute.model";
 import { initUnpauseModel } from "./models/unpause.model";
 
 const DATABASE_URL = process.env.DATABASE_URL;

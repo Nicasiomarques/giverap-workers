@@ -24,19 +24,19 @@ export interface NewLST {
 }
 
 export interface Mint {
-  wal_value: number;
-  lst_value: number;
-  fee: number;
-  protocol_fee: number;
+  wal_value: string;
+  lst_value: string;
+  fee: string;
+  protocol_fee: string;
   node_id: string;
   lst: string;
   wal_epoch: number;
 }
 
 export interface MintAfterVotesFinished {
-  wal_value: number;
-  fee: number;
-  protocol_fee: number;
+  wal_value: string;
+  fee: string;
+  protocol_fee: string;
   node_id: string;
   lst: string;
   wal_epoch: number;
@@ -48,46 +48,46 @@ export interface BurnBlizzardStakeNFT {
   lst: string;
   wal_epoch: number;
   activation_epoch: number;
-  wal_value: number;
-  lst_value: number;
+  wal_value: string;
+  lst_value: string;
 }
 
 export interface BurnLst {
   lst: string;
-  wal_value: number;
-  lst_value: number;
-  fee: number;
-  protocol_fee: number;
+  wal_value: string;
+  lst_value: string;
+  fee: string;
+  protocol_fee: string;
   wal_epoch: number;
 }
 
 export interface Transmute {
   from_lst: string;
   to_lst: string;
-  from_value: number;
-  to_value: number;
-  wal_value: number;
+  from_value: string;
+  to_value: string;
+  wal_value: string;
   wal_epoch: number;
-  fee: number;
-  protocol_fee: number;
+  fee: string;
+  protocol_fee: string;
 }
 
 export interface Pause {
   typeName: string;
-  value: number;
+  value: string;
 }
 
 export interface Unpause {
   typeName: string;
-  value: number;
+  value: string;
 }
 
 export interface NewFee {
   lst: string;
-  mint: number;
-  burn: number;
-  transmute: number;
-  protocol: number;
+  mint: string;
+  burn: string;
+  transmute: string;
+  protocol: string;
   wal_epoch: number;
 }
 
@@ -106,8 +106,8 @@ export interface RemoveNode {
 export interface SyncExchangeRate {
   lst: string;
   wal_epoch: number;
-  total_wal_value: number;
-  lst_value: number;
+  total_wal_value: string;
+  lst_value: string;
 }
 
 export interface StakedWalAdded {
@@ -115,8 +115,8 @@ export interface StakedWalAdded {
   lst: string;
   staked_wal: string;
   activation_epoch: number;
-  value: number;
-  idx: number;
+  value: string;
+  idx: string;
   wal_epoch: number;
   joined: boolean;
 }
@@ -127,12 +127,12 @@ export interface StakedWalRemoved {
   staked_wal: string;
   activation_epoch: number;
   split: boolean;
-  principal: number;
-  total_wal_value: number;
+  principal: string;
+  total_wal_value: string;
   wal_epoch: number;
 }
 
-export type TSUIEvent =
+export type TBlizzardEvent =
   | StartSuperAdminTransfer
   | FinishSuperAdminTransfer
   | NewAdmin
