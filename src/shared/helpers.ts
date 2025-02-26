@@ -9,20 +9,19 @@ export const polling = (
 
   const intervalId = setInterval(async () => {
     serverLogger.info(`Polling ${name}...`);
+
     if (running) {
       serverLogger.info(`You have ${name} being polling already!`);
       return;
     }
 
+    running = true;
+
     try {
-      running = true;
       await callback();
-    } catch (error) {
-      serverLogger.error(`Error on polling ${name} ${JSON.stringify(error)}`);
-      if (error instanceof Error) {
-        serverLogger.error("[startWorker]: ", error.stack);
-      }
-      throw error;
+    } catch (e) {
+      serverLogger.error(`Error on polling ${name}`);
+      serverLogger.error(e);
     } finally {
       running = false;
     }
