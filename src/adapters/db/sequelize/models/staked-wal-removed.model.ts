@@ -31,11 +31,11 @@ export const initStakedWalRemovedModel = async (sequelize: Sequelize) => {
         allowNull: false,
       },
       principal: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
       total_wal_value: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
       wal_epoch: {

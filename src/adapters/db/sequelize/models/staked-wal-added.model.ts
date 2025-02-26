@@ -27,11 +27,11 @@ export const initStakedWalAddedModel = async (sequelize: Sequelize) => {
         allowNull: false,
       },
       value: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
       idx: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
       wal_epoch: {

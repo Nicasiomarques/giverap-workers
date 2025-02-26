@@ -19,11 +19,11 @@ export const initSyncExchangeRateModel = async (sequelize: Sequelize) => {
         allowNull: false,
       },
       total_wal_value: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
       lst_value: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
     },

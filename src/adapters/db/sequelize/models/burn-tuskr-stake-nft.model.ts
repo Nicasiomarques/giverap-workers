@@ -27,11 +27,11 @@ export const initBurnBlizzardStakeNFTModel = async (sequelize: Sequelize) => {
         allowNull: false,
       },
       wal_value: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
       lst_value: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
     },

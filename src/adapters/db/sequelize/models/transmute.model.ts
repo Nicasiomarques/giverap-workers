@@ -19,15 +19,15 @@ export const initTransmuteModel = async (sequelize: Sequelize) => {
         allowNull: false,
       },
       from_value: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
       to_value: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
       wal_value: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
       wal_epoch: {
@@ -35,11 +35,11 @@ export const initTransmuteModel = async (sequelize: Sequelize) => {
         allowNull: false,
       },
       fee: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
       protocol_fee: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
     },

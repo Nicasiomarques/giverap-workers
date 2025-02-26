@@ -17,7 +17,7 @@ export const initStartSuperAdminTransferModel = async (
         allowNull: false,
       },
       start: {
-        type: DataTypes.BIGINT,
+        type: DataTypes.STRING,
         allowNull: false,
       },
     },
