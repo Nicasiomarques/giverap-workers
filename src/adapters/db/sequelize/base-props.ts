@@ -1,12 +1,12 @@
 import { DataTypes } from "sequelize";
 
 export const baseEventProps = {
-  txDigest: {
+  eventSeq: {
     type: DataTypes.STRING,
     allowNull: false,
     primaryKey: true,
   },
-  eventSeq: {
+  txDigest: {
     type: DataTypes.STRING,
     allowNull: false,
     primaryKey: true,
