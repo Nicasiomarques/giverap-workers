@@ -6,8 +6,10 @@
   "type": "commonjs",
   "scripts": {
     "build": "tsc -p .",
-    "start": "node ./dist/main.js",
-    "init:worker": "pnpm build && pnpm start",
+    "start:api": "node ./dist/api.js",
+    "start:worker": "node ./dist/worker.js",
+    "init:api": "pnpm build && pnpm start:api",
+    "init:worker": "pnpm build && pnpm start:worker",
     "lint": "eslint ./src",
     "lint:fix": "npx eslint --fix ./src",
     "prettify": "npx prettier ./src --write",
@@ -22,13 +24,20 @@
   "dependencies": {
     "@apollo/server": "^4.11.2",
     "@mysten/sui": "^1.18.0",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
     "dotenv": "^16.4.5",
+    "express": "^4.21.2",
     "module-alias": "^2.2.3",
-    "sequelize": "^6.37.5",
     "pg": "^8.13.1",
-    "winston": "^3.13.1"
+    "sequelize": "^6.37.5",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "winston": "^3.13.1",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@types/express": "^5.0.0",
     "@types/jest": "^29.5.14",
     "@types/node": "^20.14.9",
     "eslint": "^8.0.1",
