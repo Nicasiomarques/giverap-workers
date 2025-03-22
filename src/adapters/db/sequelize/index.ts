@@ -72,6 +72,12 @@ export const initSequelizeDatabase = async () => {
   return sequelize;
 };
 
+export const getConnection = () => {
+  if (!sequelize) initSequelizeDatabase();
+
+  return sequelize;
+};
+
 export const closeSequelizeConnection = async () => {
   if (!sequelize) return;
 
