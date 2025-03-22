@@ -11,4 +11,20 @@ export const baseEventProps = {
     allowNull: false,
     primaryKey: true,
   },
+  sender: {
+    type: DataTypes.STRING,
+    allowNull: true,
+  },
+  timestampMs: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+  type: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+  bcs: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
 };
