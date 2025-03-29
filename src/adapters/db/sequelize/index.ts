@@ -43,7 +43,6 @@ export const initSequelizeDatabase = async () => {
 
   try {
     await sequelize.authenticate();
-    serverLogger.info("Database connection has been established successfully.");
 
     await initStartSuperAdminTransferModel(sequelize);
     await initFinishSuperAdminTransferModel(sequelize);
@@ -65,6 +64,7 @@ export const initSequelizeDatabase = async () => {
     await initStakedWalRemovedModel(sequelize);
     await initStateModel(sequelize);
     await sequelize.sync({ alter: true });
+    serverLogger.info("Database connection has been established successfully.");
   } catch (error) {
     serverLogger.error("Unable to connect to the database:", error);
     throw error;
