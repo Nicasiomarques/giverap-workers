@@ -1,7 +1,7 @@
+import { fetchAprFromSentio } from "@/src/core/usecases/fetch-apr-from-sentio";
 import { fetchMetricsFromSentio } from "@/src/core/usecases/fetch-metrics-from-sentio";
 
 import { makeWwGateway } from "./gateways";
-import { fetchAprFromSentio } from "@/src/core/usecases/fetch-apr-from-sentio";
 
 export const makeFetchMetricsFromSentio = () =>
   fetchMetricsFromSentio({
@@ -10,5 +10,5 @@ export const makeFetchMetricsFromSentio = () =>
 
 export const makeFetchAprFromSentio = () =>
   fetchAprFromSentio({
-    wwGateway: makeWwGateway()
-  })
+    wwGateway: makeWwGateway(),
+  });

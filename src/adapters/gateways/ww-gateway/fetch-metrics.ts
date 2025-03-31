@@ -21,5 +21,5 @@ type Response = {
 };
 
 export const fetchMetrics = async ({ lst }: Props) => {
-  return await sentioRequest<Response>({ url: METRICS_URL, lst })
+  return await sentioRequest<Response>({ url: METRICS_URL, lst });
 };

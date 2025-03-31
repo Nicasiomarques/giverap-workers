@@ -1,11 +1,14 @@
 const API_KEY = process.env.SENTIO_API_KEY as string;
 
 type SentioRequestProps = {
-  lst: string 
-  url: string
-}
+  lst: string;
+  url: string;
+};
 
-export const sentioRequest =  async <T = unknown>({ url, lst }: SentioRequestProps): Promise<T> => {
+export const sentioRequest = async <T = unknown>({
+  url,
+  lst,
+}: SentioRequestProps): Promise<T> => {
   const response = await fetch(url, {
     method: "POST",
     headers: {
@@ -19,4 +22,4 @@ export const sentioRequest =  async <T = unknown>({ url, lst }: SentioRequestPro
 
   const payload = (await response.json()) as T;
   return payload;
-}
+};

@@ -5,7 +5,10 @@ import {
   makeGetAprApyController,
   makeGetEventsBySenderController,
 } from "../../factories";
-import { makeFetchAprFromSentioController, makeFetchMetricsFromSentioController } from "../../factories/controllers";
+import {
+  makeFetchAprFromSentioController,
+  makeFetchMetricsFromSentioController,
+} from "../../factories/controllers";
 import { errorHandler } from "./middleware/error-handler";
 import { swaggerSpec } from "./swagger";
 
@@ -88,7 +91,7 @@ import { swaggerSpec } from "./swagger";
  * tags:
  *   - name: Sentio APR
  *     description: API endpoints for fetching APR from Sentio
- * 
+ *
  * /sentio/apr/{lst}:
  *   get:
  *     tags: [Sentio APR]

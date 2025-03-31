@@ -1,6 +1,7 @@
 import { WwGateway } from "@/src/ports/out/ww-gateway";
-import { fetchMetrics } from "./fetch-metrics";
+
 import { fetchApr } from "./fetch-apr";
+import { fetchMetrics } from "./fetch-metrics";
 
 export const wwGateway: WwGateway = {
   async getMetrics(lst) {
@@ -8,7 +9,7 @@ export const wwGateway: WwGateway = {
     return result.syncSqlResponse.result.rows?.[0];
   },
   async getAprFromSentio(lst) {
-    const result =  await fetchApr({ lst })
-    return result.syncSqlResponse.result.rows?.[0]
-  }
+    const result = await fetchApr({ lst });
+    return result.syncSqlResponse.result.rows?.[0];
+  },
 };

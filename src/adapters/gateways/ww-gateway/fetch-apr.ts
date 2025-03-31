@@ -18,5 +18,5 @@ type Response = {
 };
 
 export const fetchApr = async ({ lst }: Props) => {
-  return await sentioRequest<Response>({ url: SENTIO_APR_URL, lst })
+  return await sentioRequest<Response>({ url: SENTIO_APR_URL, lst });
 };
