@@ -15,6 +15,7 @@
     "lint:fix": "npx eslint --fix ./src",
     "prettify": "npx prettier ./src --write",
     "prepare": "husky",
+    "type-check": "npx tsc --noEmit",
     "test": "jest --passWithNoTests --silent --noStackTrace --runInBand",
     "test:unit": "npm test -- --passWithNoTests --watch -c jest-unit-config.ts",
     "test:integration": "npm test -- --passWithNoTests --watch -c jest-integration-config.ts"

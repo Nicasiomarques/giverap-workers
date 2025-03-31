@@ -1,28 +1,24 @@
 import { FetchAprFromSentio } from "@/src/ports/in/fetch-apr-from-sentio";
-import { CacheRepository } from "@/src/ports/out/cache-repository";
 import { WwGateway } from "@/src/ports/out/ww-gateway";
+
+import { WithCache } from "./with-cache";
 
 type Deps = {
   readonly wwGateway: Pick<WwGateway, "getAprFromSentio">;
-  readonly cacheRepo: Pick<CacheRepository, 'save' | 'read'>
+  readonly withCache: WithCache;
 };
 
 type BuildFetchAprFromSentio = (deps: Deps) => FetchAprFromSentio;
 
 export const fetchAprFromSentio: BuildFetchAprFromSentio =
-  ({ wwGateway, cacheRepo }) =>
+  ({ wwGateway, withCache }) =>
   async (lst) => {
     const cacheKey = `apr:${lst}`;
-    const cachedData = await cacheRepo.read<{ lst: string; apr: string }>(cacheKey);
+    const twoWeeksInSeconds = 14 * 24 * 60 * 60;
 
-    if (cachedData) {
-      return cachedData;
-    }
-
-    const result = await wwGateway.getAprFromSentio(lst);
-
-    const twoWeeksInSeconds = 14 * 24 * 60 * 60; // 14 days * 24 hours * 60 minutes * 60 seconds
-    await cacheRepo.save(cacheKey, result, twoWeeksInSeconds);
-
-    return result;
+    return withCache(
+      cacheKey,
+      () => wwGateway.getAprFromSentio(lst),
+      twoWeeksInSeconds,
+    );
   };

@@ -1,10 +1,7 @@
 import express, { ErrorRequestHandler } from "express";
 import swaggerUi from "swagger-ui-express";
 
-import {
-  makeGetAprApyController,
-  makeGetEventsBySenderController,
-} from "../../factories";
+import { makeGetEventsBySenderController } from "../../factories";
 import {
   makeFetchAprFromSentioController,
   makeFetchMetricsFromSentioController,
@@ -51,21 +48,17 @@ import { swaggerSpec } from "./swagger";
  *                 - apr
  *                 - apy
  *               properties:
+ *                 lst:
+ *                   type: string
+ *                   description: The Liquid Staking Token identifier.
+ *                   example: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
  *                 apr:
- *                   type: number
- *                   format: float
- *                   description: Annual Percentage Rate (APR) - The simple interest rate without compounding
- *                   example: 5.67
- *                   minimum: 0
- *                 apy:
- *                   type: number
- *                   format: float
- *                   description: Annual Percentage Yield (APY) - The effective annual rate considering compound interest
- *                   example: 5.84
- *                   minimum: 0
+ *                   type: string
+ *                   description: Annual Percentage Rate (APR).
+ *                   example: "5.25"
  *             example:
- *               apr: 5.67
- *               apy: 5.84
+ *               lst: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
+ *               apr: "5.25"
  *       400:
  *         description: Bad request - Invalid LST identifier or parameters
  *         content:
@@ -89,73 +82,10 @@ import { swaggerSpec } from "./swagger";
 /**
  * @swagger
  * tags:
- *   - name: Sentio APR
- *     description: API endpoints for fetching APR from Sentio
- *
- * /sentio/apr/{lst}:
- *   get:
- *     tags: [Sentio APR]
- *     summary: Get APR from Sentio for a specific LST
- *     description: |
- *       Retrieves APR (Annual Percentage Rate) from Sentio for a given Liquid Staking Token (LST).
- *       This endpoint fetches the APR based on the provided LST identifier.
- *     parameters:
- *       - in: path
- *         name: lst
- *         required: true
- *         schema:
- *           type: string
- *           example: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
- *         description: The Liquid Staking Token identifier.
- *     responses:
- *       200:
- *         description: Successfully retrieved APR data from Sentio
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               required:
- *                 - lst
- *                 - apr
- *               properties:
- *                 lst:
- *                   type: string
- *                   description: The Liquid Staking Token identifier.
- *                   example: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
- *                 apr:
- *                   type: string
- *                   description: Annual Percentage Rate (APR).
- *                   example: "5.25"
- *             example:
- *               lst: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
- *               apr: "5.25"
- *       400:
- *         description: Bad request - Invalid LST identifier or parameters
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
- *             example:
- *               message: "Invalid LST identifier."
- *               code: "INVALID_LST"
- *       500:
- *         description: Internal server error - Failed to fetch APR from Sentio
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
- *             example:
- *               message: "Failed to fetch APR from Sentio."
- *               code: "SENTIO_APR_FETCH_ERROR"
- */
-
-/**
- * @swagger
- * tags:
  *   name: Sentio Metrics
  *   description: API endpoints for fetching metrics from Sentio
  *
- * /sentio/metrics/{lst}:
+ * /metrics/{lst}:
  *   get:
  *     tags: [Sentio Metrics]
  *     summary: Get metrics from Sentio for a specific LST
@@ -336,13 +266,14 @@ export const createExpressApp = () => {
 
   app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
-  app.get("/exchange-rate/:lst", makeGetAprApyController());
+  app.get("/exchange-rate/:lst", makeFetchAprFromSentioController());
+  // app.get("/exchange-rate/:lst", makeGetAprApyController());
 
   app.get("/events/:sender", makeGetEventsBySenderController());
 
-  app.get("/sentio/metrics/:lst", makeFetchMetricsFromSentioController());
+  app.get("/metrics/:lst", makeFetchMetricsFromSentioController());
 
-  app.get("/sentio/apr/:lst", makeFetchAprFromSentioController());
+  // app.get("/sentio/apr/:lst", makeFetchAprFromSentioController());
 
   app.use(errorHandler as ErrorRequestHandler);
 

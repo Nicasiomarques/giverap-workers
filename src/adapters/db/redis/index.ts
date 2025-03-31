@@ -1,6 +1,6 @@
+import { CacheRepository } from "@/src/ports/out/cache-repository";
 
 import RedisConnection from "./client";
-import { CacheRepository } from "@/src/ports/out/cache-repository";
 
 export const redisRepository: CacheRepository = {
   async save(key, params, expiresIn) {
@@ -21,4 +21,4 @@ export const redisRepository: CacheRepository = {
     const client = await RedisConnection.getConnection();
     await client.del(key);
   },
-}
+};

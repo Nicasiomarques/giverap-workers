@@ -1,6 +1,6 @@
-import { sentioRequest } from "../utils/sentio-request";
+import { _env } from "@/src/config/_env";
 
-const SENTIO_APR_URL = process.env.SENTIO_APR_URL as string;
+import { sentioRequest } from "../utils/sentio-request";
 
 type Props = {
   lst: string;
@@ -18,5 +18,8 @@ type Response = {
 };
 
 export const fetchApr = async ({ lst }: Props) => {
-  return await sentioRequest<Response>({ url: SENTIO_APR_URL, lst });
+  return await sentioRequest<Response>({
+    url: `${_env.SENTIO_API_BASE_URL}/metrics?version=0&cache_policy.ttl_secs=120&cache_policy.refresh_ttl_secs=120&size=0`,
+    lst,
+  });
 };
