@@ -9,12 +9,14 @@ type BuildGetEventsBySender = (deps: Deps) => GetEventsBySender.UseCase;
 
 export const getEventsBySenderUseCase: BuildGetEventsBySender =
   ({ getEventsBySender }) =>
-  async ({ targetEvents, sender }) => {
-    const events = await getEventsBySender({
+  async ({ targetEvents, sender, page = 1, limit = 15 }) => {
+    const result = await getEventsBySender({
       selectedColumns: ["sender", '"timestampMs"'],
       targetEvents,
       sender,
+      page,
+      limit,
     });
 
-    return events;
+    return result;
   };

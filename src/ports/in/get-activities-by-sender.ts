@@ -4,6 +4,8 @@ export namespace GetEventsBySender {
   export type Args = {
     sender: string;
     targetEvents: AvailableEvents[];
+    page?: number;
+    limit?: number;
   };
 
   export type Response = {
@@ -13,5 +15,9 @@ export namespace GetEventsBySender {
     sender: string;
   };
 
-  export type UseCase = (args: Args) => Promise<Response[]>;
+  export type UseCase = (args: Args) => Promise<{
+    data: Response[];
+    page: number;
+    limit: number;
+  }>;
 }

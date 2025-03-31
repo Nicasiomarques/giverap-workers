@@ -13,6 +13,7 @@
     "init:worker": "pnpm build && pnpm start:worker",
     "lint": "eslint ./src",
     "lint:fix": "npx eslint --fix ./src",
+    "type-check": "npx tsc --noEmit",
     "prettify": "npx prettier ./src --write",
     "prepare": "husky",
     "test": "jest --passWithNoTests --silent --noStackTrace --runInBand",

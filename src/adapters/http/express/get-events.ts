@@ -14,6 +14,8 @@ const requestSchema = z.object({
     .transform((val) =>
       val?.split(",").map((event) => event.trim() as AvailableEvents),
     ),
+  page: z.coerce.number().optional(),
+  limit: z.coerce.number().optional(),
 });
 
 type BuildGetEventsBySenderController = (
@@ -23,7 +25,7 @@ type BuildGetEventsBySenderController = (
 export const getEventsBySenderController: BuildGetEventsBySenderController =
   (getEventsBySender) =>
   async (req: Request, res: Response, next: NextFunction) => {
-    const { targetEvents } = requestSchema.parse(req.query);
+    const { targetEvents, limit, page } = requestSchema.parse(req.query);
     const sender = req.params.sender;
 
     try {
@@ -32,6 +34,8 @@ export const getEventsBySenderController: BuildGetEventsBySenderController =
       const result = await getEventsBySender({
         targetEvents: targetEvents || [],
         sender,
+        page,
+        limit,
       });
 
       if (!result) throw new NotFoundError(`Events for sender: ${sender}`);
