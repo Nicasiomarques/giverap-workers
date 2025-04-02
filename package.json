@@ -7,7 +7,7 @@
   "scripts": {
     "build": "tsc -p .",
     "start:api": "node ./dist/api.js",
-    "dev:api": "tsx ./src/api",
+    "dev": "tsx ./src/api",
     "start:worker": "node ./dist/worker.js",
     "init:api": "pnpm build && pnpm start:api",
     "init:worker": "pnpm build && pnpm start:worker",

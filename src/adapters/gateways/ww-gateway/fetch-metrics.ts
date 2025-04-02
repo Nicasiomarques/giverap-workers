@@ -22,7 +22,7 @@ type Response = {
 
 export const fetchMetrics = async ({ lst }: Props) => {
   return await sentioRequest<Response>({
-    url: `${_env.SENTIO_API_BASE_URL}/get-apr-by-lst?version=0&cache_policy.ttl_secs=120&cache_policy.refresh_ttl_secs=120&size=1`,
+    url: `${_env.SENTIO_API_BASE_URL}/metrics?version=0&cache_policy.ttl_secs=120&cache_policy.refresh_ttl_secs=120&size=0`,
     lst,
   });
 };
