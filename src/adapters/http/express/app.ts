@@ -1,11 +1,11 @@
 import express, { ErrorRequestHandler } from "express";
 import swaggerUi from "swagger-ui-express";
 
+import { makeGetEventsBySenderController } from "../../factories";
 import {
-  makeGetAprApyController,
-  makeGetEventsBySenderController,
-} from "../../factories";
-import { makeFetchMetricsFromSentioController } from "../../factories/controllers";
+  makeFetchAprFromSentioController,
+  makeFetchMetricsFromSentioController,
+} from "../../factories/controllers";
 import { errorHandler } from "./middleware/error-handler";
 import { swaggerSpec } from "./swagger";
 
@@ -48,21 +48,17 @@ import { swaggerSpec } from "./swagger";
  *                 - apr
  *                 - apy
  *               properties:
+ *                 lst:
+ *                   type: string
+ *                   description: The Liquid Staking Token identifier.
+ *                   example: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
  *                 apr:
- *                   type: number
- *                   format: float
- *                   description: Annual Percentage Rate (APR) - The simple interest rate without compounding
- *                   example: 5.67
- *                   minimum: 0
- *                 apy:
- *                   type: number
- *                   format: float
- *                   description: Annual Percentage Yield (APY) - The effective annual rate considering compound interest
- *                   example: 5.84
- *                   minimum: 0
+ *                   type: string
+ *                   description: Annual Percentage Rate (APR).
+ *                   example: "5.25"
  *             example:
- *               apr: 5.67
- *               apy: 5.84
+ *               lst: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
+ *               apr: "5.25"
  *       400:
  *         description: Bad request - Invalid LST identifier or parameters
  *         content:
@@ -89,7 +85,7 @@ import { swaggerSpec } from "./swagger";
  *   name: Sentio Metrics
  *   description: API endpoints for fetching metrics from Sentio
  *
- * /sentio/metrics/{lst}:
+ * /metrics/{lst}:
  *   get:
  *     tags: [Sentio Metrics]
  *     summary: Get metrics from Sentio for a specific LST
@@ -270,11 +266,14 @@ export const createExpressApp = () => {
 
   app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
-  app.get("/exchange-rate/:lst", makeGetAprApyController());
+  app.get("/exchange-rate/:lst", makeFetchAprFromSentioController());
+  // app.get("/exchange-rate/:lst", makeGetAprApyController());
 
   app.get("/events/:sender", makeGetEventsBySenderController());
 
-  app.get("/sentio/metrics/:lst", makeFetchMetricsFromSentioController());
+  app.get("/metrics/:lst", makeFetchMetricsFromSentioController());
+
+  // app.get("/sentio/apr/:lst", makeFetchAprFromSentioController());
 
   app.use(errorHandler as ErrorRequestHandler);
 

@@ -1,1 +1,1 @@
-export * from "./ww-gateway";
+export * from "./ww-gateway/ww-gateway";

@@ -6,4 +6,8 @@ export type WwGateway = {
     total_users: number;
     tvl: number;
   }>;
+  getAprFromSentio(lst: string): Promise<{
+    lst: string;
+    apr: string;
+  }>;
 };
