@@ -33,5 +33,3 @@ export const fetchMetrics = async () => {
   const payload: Response = await response.json();
   return payload.syncSqlResponse.result.rows;
 };
-
-fetchMetrics();
