@@ -13,6 +13,6 @@ export const wwGateway: WwGateway = {
     return result.syncSqlResponse.result.rows?.[0];
   },
   async getTotalUsers() {
-    return await getTotalUsersFromSentio()
-  }
+    return await getTotalUsersFromSentio();
+  },
 };

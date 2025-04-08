@@ -1,4 +1,5 @@
-export type FetchMetricsFromSentio = () => Promise<FetchMetricsFromSentio.Response>;
+export type FetchMetricsFromSentio =
+  () => Promise<FetchMetricsFromSentio.Response>;
 export namespace FetchMetricsFromSentio {
   export type Response = {
     data: Array<{
@@ -7,8 +8,8 @@ export namespace FetchMetricsFromSentio {
       totalProcol_fee: string;
       total_users: number;
       tvl: string;
-    }>
-    totalUsers: number 
-    totalTvl: number
-  }
+    }>;
+    totalUsers: number;
+    totalTvl: number;
+  };
 }

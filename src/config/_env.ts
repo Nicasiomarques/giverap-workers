@@ -14,7 +14,7 @@ export const envSchema = z.object({
   SENTIO_API_BASE_URL: z.string().url(),
   SENTIO_API_KEY: z.string(),
   REDIS_URL: z.string().url(),
-  SENTIO_CACHE_IN_SECONDS: z.coerce.number()
+  SENTIO_CACHE_IN_SECONDS: z.coerce.number(),
 });
 
 const _envSchema = envSchema.safeParse(process.env);
