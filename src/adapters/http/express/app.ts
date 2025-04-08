@@ -1,3 +1,4 @@
+import cors from "cors";
 import express, { ErrorRequestHandler } from "express";
 import swaggerUi from "swagger-ui-express";
 
@@ -8,7 +9,6 @@ import {
 } from "../../factories/controllers";
 import { errorHandler } from "./middleware/error-handler";
 import { swaggerSpec } from "./swagger";
-
 /**
  * @swagger
  * tags:
@@ -271,8 +271,9 @@ export const createExpressApp = () => {
   const app = express();
 
   app.use(express.json());
+  app.use(cors());
 
-  app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+  app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
   app.get("/exchange-rate/:lst", makeFetchAprFromSentioController());
   // app.get("/exchange-rate/:lst", makeGetAprApyController());
