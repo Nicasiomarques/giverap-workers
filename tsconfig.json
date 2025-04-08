@@ -6,6 +6,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "sourceMap": true,
+    "strict": true,
     "rootDirs": ["src", "tests"],
     "moduleResolution": "Node",
     "baseUrl": ".",
