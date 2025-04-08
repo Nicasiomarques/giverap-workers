@@ -7,13 +7,12 @@
   "scripts": {
     "build": "tsc -p .",
     "start:api": "node ./dist/api.js",
-    "dev": "tsx ./src/api",
+    "dev": "tsx watch ./src/api",
     "start:worker": "node ./dist/worker.js",
     "init:api": "pnpm build && pnpm start:api",
     "init:worker": "pnpm build && pnpm start:worker",
     "lint": "eslint ./src",
     "lint:fix": "npx eslint --fix ./src",
-    "type-check": "npx tsc --noEmit",
     "prettify": "npx prettier ./src --write",
     "prepare": "husky",
     "type-check": "npx tsc --noEmit",
@@ -62,6 +61,6 @@
   },
   "packageManager": "pnpm@9.1.0+sha512.67f5879916a9293e5cf059c23853d571beaf4f753c707f40cb22bed5fb1578c6aad3b6c4107ccb3ba0b35be003eb621a16471ac836c87beb53f9d54bb4612724",
   "_moduleAliases": {
-    "@/src": "dist"
+    "@/src": "src"
   }
 }

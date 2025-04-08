@@ -78,77 +78,85 @@ import { swaggerSpec } from "./swagger";
  *               message: "Failed to fetch current exchange rates"
  *               code: "RATE_FETCH_ERROR"
  */
-
 /**
  * @swagger
  * tags:
  *   name: Sentio Metrics
  *   description: API endpoints for fetching metrics from Sentio
  *
- * /metrics/{lst}:
+ * /metrics:
  *   get:
  *     tags: [Sentio Metrics]
- *     summary: Get metrics from Sentio for a specific LST
+ *     summary: Get aggregated metrics from Sentio for all LSTs
  *     description: |
- *       Retrieves metrics from Sentio for a given Liquid Staking Token (LST).
- *       This endpoint fetches metrics based on the provided LST identifier.
- *     parameters:
- *       - in: path
- *         name: lst
- *         required: true
- *         schema:
- *           type: string
- *           example: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
- *         description: The Liquid Staking Token identifier.
+ *       Retrieves aggregated metrics from Sentio for all Liquid Staking Tokens (LSTs).
+ *       This endpoint fetches a list of metrics for each LST, along with overall totals.
  *     responses:
  *       200:
- *         description: Successfully retrieved metrics data from Sentio
+ *         description: Successfully retrieved aggregated metrics data from Sentio
  *         content:
  *           application/json:
  *             schema:
  *               type: object
  *               required:
- *                 - lst
- *                 - total_fee
- *                 - totalProcol_fee
- *                 - total_users
- *                 - tvl
+ *                 - data
+ *                 - totalUsers
+ *                 - totalTvl
  *               properties:
- *                 lst:
- *                   type: string
- *                   description: The Liquid Staking Token identifier
- *                   example: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
- *                 total_fee:
- *                   type: string
- *                   description: Total fees collected
- *                   example: "1000000"
- *                 totalProcol_fee:
- *                   type: string
- *                   description: Total protocol fees
- *                   example: "500000"
- *                 total_users:
+ *                 data:
+ *                   type: array
+ *                   description: An array of metrics for each Liquid Staking Token
+ *                   items:
+ *                     type: object
+ *                     required:
+ *                       - lst
+ *                       - total_fee
+ *                       - totalProcol_fee
+ *                       - total_users
+ *                       - tvl
+ *                     properties:
+ *                       lst:
+ *                         type: string
+ *                         description: The Liquid Staking Token identifier
+ *                         example: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
+ *                       total_fee:
+ *                         type: string
+ *                         description: Total fees collected for this LST
+ *                         example: "1000000"
+ *                       totalProcol_fee:
+ *                         type: string
+ *                         description: Total protocol fees for this LST
+ *                         example: "500000"
+ *                       total_users:
+ *                         type: number
+ *                         description: Total number of users for this LST
+ *                         example: 150
+ *                       tvl:
+ *                         type: number
+ *                         description: Total Value Locked for this LST
+ *                         example: 1000000
+ *                 totalUsers:
  *                   type: number
- *                   description: Total number of users
- *                   example: 150
- *                 tvl:
+ *                   description: The total number of unique users across all LSTs
+ *                   example: 500
+ *                 totalTvl:
  *                   type: number
- *                   description: Total Value Locked
- *                   example: 1000000
+ *                   description: The total value locked across all LSTs
+ *                   example: 5000000
  *             example:
- *               lst: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
- *               total_fee: "1000000"
- *               totalProcol_fee: "500000"
- *               total_users: 150
- *               tvl: 1000000
- *       400:
- *         description: Bad request - Invalid LST identifier or parameters
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
- *             example:
- *               message: "Invalid LST identifier."
- *               code: "INVALID_LST"
+ *               data:
+ *                 - lst: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
+ *                   total_fee: "1000000"
+ *                   totalProcol_fee: "500000"
+ *                   total_users: 150
+ *                   tvl: 1000000
+ *                 - lst: "another::lst::TOKEN"
+ *                   total_fee: "2000000"
+ *                   totalProcol_fee: "1000000"
+ *                   total_users: 350
+ *                   tvl: 4000000
+ *               totalUsers: 500
+ *               totalTvl: 5000000
  *       500:
  *         description: Internal server error - Failed to fetch metrics from Sentio
  *         content:
@@ -271,7 +279,7 @@ export const createExpressApp = () => {
 
   app.get("/events/:sender", makeGetEventsBySenderController());
 
-  app.get("/metrics/:lst", makeFetchMetricsFromSentioController());
+  app.get("/metrics", makeFetchMetricsFromSentioController());
 
   // app.get("/sentio/apr/:lst", makeFetchAprFromSentioController());
 
