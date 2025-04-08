@@ -8,10 +8,9 @@ type BuildFetchMetricsFromSentioController = (
 ) => (req: Request, res: Response, next: NextFunction) => Promise<void>;
 
 export const fetchMetricsFromSentioController: BuildFetchMetricsFromSentioController =
-  (fetchMetricsFromSentio) => async (req, res, next) => {
+  (fetchMetricsFromSentio) => async (_, res, next) => {
     try {
-      const lst = req.params.lst as string;
-      const result = await fetchMetricsFromSentio(lst);
+      const result = await fetchMetricsFromSentio();
 
       res.status(200).json(result);
     } catch (error) {

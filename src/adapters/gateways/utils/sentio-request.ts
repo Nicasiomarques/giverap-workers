@@ -1,8 +1,8 @@
 const API_KEY = process.env.SENTIO_API_KEY as string;
 
 type SentioRequestProps = {
-  lst: string;
   url: string;
+  lst: string;
 };
 
 export const sentioRequest = async <T = unknown>({

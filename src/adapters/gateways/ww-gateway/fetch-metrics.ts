@@ -1,10 +1,6 @@
 import { _env } from "@/src/config/_env";
 
-import { sentioRequest } from "../utils/sentio-request";
-
-type Props = {
-  lst: string;
-};
+const url = `${_env.SENTIO_API_BASE_URL}/metrics`;
 
 type Response = {
   syncSqlResponse: {
@@ -14,15 +10,26 @@ type Response = {
         total_fee: string;
         totalProcol_fee: string;
         total_users: number;
-        tvl: number;
+        tvl: string;
       }>;
     };
   };
 };
 
-export const fetchMetrics = async ({ lst }: Props) => {
-  return await sentioRequest<Response>({
-    url: `${_env.SENTIO_API_BASE_URL}/metrics?version=0&cache_policy.ttl_secs=120&cache_policy.refresh_ttl_secs=120&size=0`,
-    lst,
+export const fetchMetrics = async () => {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "api-key": _env.SENTIO_API_KEY,
+    },
+    body: JSON.stringify({}),
   });
+
+  if (!response.ok) {
+    throw new Error("Error while fetching metrics");
+  }
+
+  const payload: Response = await response.json();
+  return payload.syncSqlResponse.result.rows;
 };
