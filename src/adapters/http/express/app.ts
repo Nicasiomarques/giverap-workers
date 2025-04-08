@@ -1,3 +1,4 @@
+import cors from "cors";
 import express, { ErrorRequestHandler } from "express";
 import swaggerUi from "swagger-ui-express";
 
@@ -8,7 +9,6 @@ import {
 } from "../../factories/controllers";
 import { errorHandler } from "./middleware/error-handler";
 import { swaggerSpec } from "./swagger";
-import cors from "cors";
 /**
  * @swagger
  * tags:
@@ -271,7 +271,7 @@ export const createExpressApp = () => {
   const app = express();
 
   app.use(express.json());
-  app.use(cors())
+  app.use(cors());
 
   app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
