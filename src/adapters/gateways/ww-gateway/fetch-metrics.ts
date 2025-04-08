@@ -1,6 +1,6 @@
 import { _env } from "@/src/config/_env";
 
-const url = `${_env.SENTIO_API_BASE_URL}/metrics?version=0&cache_policy.ttl_secs=0&cache_policy.refresh_ttl_secs=0&size=0`;
+const url = `${_env.SENTIO_API_BASE_URL}/metrics`;
 
 type Response = {
   syncSqlResponse: {
