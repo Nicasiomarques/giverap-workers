@@ -18,9 +18,9 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, _next) => {
 
   if (error instanceof LstNotFoundError) {
     res.status(404).json({
-      error: 'Lst not found',
-      details: error.message
-    })
+      error: "Lst not found",
+      details: error.message,
+    });
   }
 
   const apiError = handleError(error);
