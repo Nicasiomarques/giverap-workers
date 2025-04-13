@@ -26,8 +26,6 @@ export const fetchMetrics = async () => {
     body: JSON.stringify({}),
   });
 
-  console.log({ error: 'something is wrong' })
-
   if (!response.ok) {
     throw new Error("Error while fetching metrics");
   }
