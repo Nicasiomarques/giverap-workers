@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { handleError } from "@/src/adapters/errors/api-errors";
 import { serverLogger } from "@/src/adapters/logging";
+import { LstNotFoundError } from "@/src/core/usecases/fetch-apr-from-sentio";
 
 export const errorHandler: ErrorRequestHandler = (error, req, res, _next) => {
   serverLogger.error("Global error handler caught:", error);
@@ -13,6 +14,13 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, _next) => {
       details: error.errors,
     });
     return;
+  }
+
+  if (error instanceof LstNotFoundError) {
+    res.status(404).json({
+      error: 'Lst not found',
+      details: error.message
+    })
   }
 
   const apiError = handleError(error);
