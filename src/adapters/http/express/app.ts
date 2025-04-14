@@ -111,7 +111,7 @@ import { swaggerSpec } from "./swagger";
  *                     required:
  *                       - lst
  *                       - total_fee
- *                       - totalProcol_fee
+ *                       - total_protocol_fee
  *                       - total_users
  *                       - tvl
  *                     properties:
@@ -123,7 +123,7 @@ import { swaggerSpec } from "./swagger";
  *                         type: string
  *                         description: Total fees collected for this LST
  *                         example: "1000000"
- *                       totalProcol_fee:
+ *                       total_protocol_fee:
  *                         type: string
  *                         description: Total protocol fees for this LST
  *                         example: "500000"
@@ -147,12 +147,12 @@ import { swaggerSpec } from "./swagger";
  *               data:
  *                 - lst: "b1b0650a8862e30e3f604fd6c5838bc25464b8d3d827fbd58af7cb9685b832bf::wwal::WWAL"
  *                   total_fee: "1000000"
- *                   totalProcol_fee: "500000"
+ *                   total_protocol_fee: "500000"
  *                   total_users: 150
  *                   tvl: 1000000
  *                 - lst: "another::lst::TOKEN"
  *                   total_fee: "2000000"
- *                   totalProcol_fee: "1000000"
+ *                   total_protocol_fee: "1000000"
  *                   total_users: 350
  *                   tvl: 4000000
  *               totalUsers: 500
