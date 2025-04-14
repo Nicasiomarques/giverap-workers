@@ -5,7 +5,7 @@ export namespace FetchMetricsFromSentio {
     data: Array<{
       lst: string;
       total_fee: string;
-      totalProcol_fee: string;
+      total_protocol_fee: string;
       total_users: number;
       tvl: string;
     }>;

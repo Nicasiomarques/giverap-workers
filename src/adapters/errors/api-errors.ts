@@ -73,6 +73,13 @@ export function handleZodError(error: ZodError): ValidationError {
   return new ValidationError("Validation failed", { issues: details });
 }
 
+export class LstNotFoundError extends Error {
+  constructor() {
+    super();
+    this.name = "LstNotFoundError";
+  }
+}
+
 export function handleError(error: unknown): BaseError {
   serverLogger.error("Error caught:", {
     error: error instanceof Error ? error.message : "Unknown error",
