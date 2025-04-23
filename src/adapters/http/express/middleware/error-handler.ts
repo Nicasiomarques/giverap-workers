@@ -1,7 +1,10 @@
 import { ErrorRequestHandler } from "express";
 import { z } from "zod";
 
-import { handleError } from "@/src/adapters/errors/api-errors";
+import {
+  handleError,
+  LstNotFoundError,
+} from "@/src/adapters/errors/api-errors";
 import { serverLogger } from "@/src/adapters/logging";
 
 export const errorHandler: ErrorRequestHandler = (error, req, res, _next) => {
@@ -10,9 +13,13 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, _next) => {
   if (error instanceof z.ZodError) {
     res.status(400).json({
       error: "Invalid request parameters",
-      details: error.errors,
+      message: error.errors.map((er) => `${er.message}`).join("\n"),
     });
     return;
+  }
+
+  if (error instanceof LstNotFoundError) {
+    res.status(404).json({ message: "Lst not found" });
   }
 
   const apiError = handleError(error);
@@ -34,6 +41,5 @@ export const errorHandler: ErrorRequestHandler = (error, req, res, _next) => {
       stack: apiError.stack,
     };
   }
-
   res.status(apiError.statusCode).json(errorResponse);
 };

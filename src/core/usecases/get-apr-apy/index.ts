@@ -1,18 +1,20 @@
 import { serverLogger } from "@/src/adapters/logging";
 
-import { calculateAPRAndAPY, CalculateAprApy } from "./helpers";
+import { CalculateAprApy, calculateAprApy } from "./helpers";
 
 export const calculateAprApyUseCase =
   ({ getLatestExchangeRates }: CalculateAprApy.Dependencies) =>
   async (lst: string): Promise<CalculateAprApy.Result> => {
     try {
       const latestRates = await getLatestExchangeRates(lst);
+
       if (!latestRates) {
         serverLogger.warn(`No exchange rate found for LST: ${lst}`);
         return null;
       }
 
-      return calculateAPRAndAPY(latestRates);
+      const [last, prev] = latestRates;
+      return calculateAprApy(last, prev);
     } catch (error) {
       serverLogger.error(
         "[CalculateAprApyUseCase]: Error calculating APR/APY:",
