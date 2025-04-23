@@ -14,7 +14,7 @@ export const calculateAprApyUseCase =
       }
 
       const [last, prev] = latestRates;
-      return calculateAprApy(last, prev) as any;
+      return calculateAprApy(last, prev);
     } catch (error) {
       serverLogger.error(
         "[CalculateAprApyUseCase]: Error calculating APR/APY:",
