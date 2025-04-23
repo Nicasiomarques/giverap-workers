@@ -12,44 +12,31 @@ export namespace CalculateAprApy {
   export type Result = { apr: number; apy: number } | null;
 }
 
-export function calculateAPRAndAPY(
-  events: SyncExchangeRate[],
-): CalculateAprApy.Result {
-  if (events.length < 2)
-    throw new Error("At least two events are required to calculate returns");
+const DAYS_PER_EPOCH = 14;
+const DAYS_IN_YEAR = 365;
 
-  const firstEvent = events[events.length - 1];
-  const lastEvent = events[0];
+export function calculateAprApy(
+  previous: SyncExchangeRate,
+  current: SyncExchangeRate,
+) {
+  const walValPrevious = BigInt(previous.total_wal_value);
+  const walValCurrent = BigInt(current.total_wal_value);
+  const lstValuePrevious = BigInt(previous.lst_value);
+  const lstValueCurrent = BigInt(current.lst_value);
+  const deltaEpochs = current.wal_epoch - previous.wal_epoch;
 
-  const firstWalValue = BigInt(firstEvent.total_wal_value);
-  const firstLstValue = BigInt(firstEvent.lst_value);
-  const lastWalValue = BigInt(lastEvent.total_wal_value);
-  const lastLstValue = BigInt(lastEvent.lst_value);
+  const valuePrevious = Number(lstValuePrevious) / Number(walValPrevious);
+  const valueCurrent = Number(lstValueCurrent) / Number(walValCurrent);
 
-  // High precision factor for BigInt divisions
-  const PRECISION = BigInt(10000000000);
+  const gain = Number(valuePrevious - valueCurrent) / Number(valuePrevious);
+  const daysElapsed = deltaEpochs * DAYS_PER_EPOCH;
+  const apr = gain * (DAYS_IN_YEAR / daysElapsed);
 
-  const firstExchangeRate = (firstWalValue * PRECISION) / firstLstValue;
-  const lastExchangeRate = (lastWalValue * PRECISION) / lastLstValue;
+  const compoundingPeriods = DAYS_IN_YEAR / daysElapsed;
+  const apy = Math.pow(1 + apr / compoundingPeriods, compoundingPeriods) - 1;
 
-  const growthRatePrecision =
-    (lastExchangeRate * PRECISION) / firstExchangeRate - PRECISION;
-
-  // Each epoch equals 2 days
-  const daysElapsed = (lastEvent.wal_epoch - firstEvent.wal_epoch) * 2;
-
-  if (daysElapsed <= 0) throw new Error("The time period must be positive");
-
-  // Calculate APR = (growthRate / daysElapsed) * 365 * 100
-  const aprPrecision =
-    (growthRatePrecision * BigInt(365) * BigInt(100)) / BigInt(daysElapsed);
-  const apr = Number(aprPrecision) / Number(PRECISION);
-
-  // Calculate APY = ((1 + (apr / 100)) ^ 1) - 1) * 100
-  // For compound interest: APY = ((1 + (APR / n)) ^ n - 1) * 100
-  // Assuming daily compounding (n=365)
-  const dailyRate = apr / 36500; // Daily rate = APR / (365 * 100)
-  const apy = (Math.pow(1 + dailyRate, 365) - 1) * 100;
-
-  return { apr, apy };
+  return {
+    apr: apr * 100,
+    apy,
+  };
 }

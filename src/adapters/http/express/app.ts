@@ -2,11 +2,11 @@ import cors from "cors";
 import express, { ErrorRequestHandler } from "express";
 import swaggerUi from "swagger-ui-express";
 
-import { makeGetEventsBySenderController } from "../../factories";
 import {
-  makeFetchAprFromSentioController,
-  makeFetchMetricsFromSentioController,
-} from "../../factories/controllers";
+  makeGetAprApyController,
+  makeGetEventsBySenderController,
+} from "../../factories";
+import { makeFetchMetricsFromSentioController } from "../../factories/controllers";
 import { errorHandler } from "./middleware/error-handler";
 import { swaggerSpec } from "./swagger";
 /**
@@ -275,7 +275,7 @@ export const createExpressApp = () => {
 
   app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
-  app.get("/exchange-rate/:lst", makeFetchAprFromSentioController());
+  app.get("/exchange-rate/:lst", makeGetAprApyController());
   // app.get("/exchange-rate/:lst", makeGetAprApyController());
 
   app.get("/events/:sender", makeGetEventsBySenderController());
