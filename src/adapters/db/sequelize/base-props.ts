@@ -23,8 +23,4 @@ export const baseEventProps = {
     type: DataTypes.STRING,
     allowNull: false,
   },
-  bcs: {
-    type: DataTypes.STRING,
-    allowNull: false,
-  },
 };
