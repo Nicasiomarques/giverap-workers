@@ -1,8 +1,8 @@
 import { _env } from "@/src/config/_env";
 import { FetchMetricsFromSentio } from "@/src/ports/in/fetch-metrics-from-sentio";
+import { WwRepository } from "@/src/ports/out/ww-repository";
 
 import { WithCache } from "./with-cache";
-import { WwRepository } from "@/src/ports/out/ww-repository";
 
 type Deps = {
   readonly wwRepo: Pick<WwRepository, "getMetrics" | "getTotalUsers">;

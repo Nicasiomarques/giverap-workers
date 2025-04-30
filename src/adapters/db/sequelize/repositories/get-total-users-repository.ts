@@ -1,5 +1,6 @@
+import { QueryTypes, Sequelize } from "sequelize";
+
 import { WwRepository } from "@/src/ports/out/ww-repository";
-import { Sequelize, QueryTypes } from "sequelize";
 
 type buildGetTotalUsersRepository = (
   sequelize: Sequelize | null,

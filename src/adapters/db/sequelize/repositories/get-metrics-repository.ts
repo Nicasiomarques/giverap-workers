@@ -1,5 +1,6 @@
-import { WwRepository } from "@/src/ports/out/ww-repository";
 import { Sequelize } from "sequelize";
+
+import { WwRepository } from "@/src/ports/out/ww-repository";
 
 type buildGetMetricsRepository = (
   sequelize: Sequelize | null,

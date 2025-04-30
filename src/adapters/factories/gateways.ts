@@ -1,8 +1,9 @@
-import { wwGateway } from "../gateways";
+import { WwRepository } from "@/src/ports/out/ww-repository";
+
+import { getConnection } from "../db/sequelize";
 import { getMetricsRepository } from "../db/sequelize/repositories/get-metrics-repository";
 import { getTotalUsersRepository } from "../db/sequelize/repositories/get-total-users-repository";
-import { getConnection } from "../db/sequelize";
-import { WwRepository } from "@/src/ports/out/ww-repository";
+import { wwGateway } from "../gateways";
 
 export const makeWwGateway = () => wwGateway;
 
