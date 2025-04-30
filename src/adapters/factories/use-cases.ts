@@ -3,13 +3,13 @@ import { fetchMetricsFromSentio } from "@/src/core/usecases/fetch-metrics-from-s
 import { withCache } from "@/src/core/usecases/with-cache";
 
 import { redisRepository } from "../db/redis";
-import { makeWwGateway } from "./gateways";
+import { makeWwGateway, makeWwRepo } from "./gateways";
 
 export const makeWithCache = () => withCache(redisRepository);
 
 export const makeFetchMetricsFromSentio = () =>
   fetchMetricsFromSentio({
-    wwGateway: makeWwGateway(),
+    wwRepo: makeWwRepo(),
     withCache: makeWithCache(),
   });
 
