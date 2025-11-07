@@ -2,8 +2,8 @@ import { Sequelize } from "sequelize";
 
 import { serverLogger } from "@/src/adapters/logging";
 
-import { initStateModel } from "./models/state.model";
 import { initEventModel } from "./models/event.model";
+import { initStateModel } from "./models/state.model";
 
 const DATABASE_URL = process.env.DATABASE_URL;
 export let sequelize: Sequelize | null = null;

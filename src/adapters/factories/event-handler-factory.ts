@@ -3,8 +3,8 @@ import { ModelStatic } from "sequelize";
 import { TContractEvent } from "@/src/core/domain/events/sui-event.contracts";
 
 import { genericEventSave } from "../db/sequelize/generic-event-save";
-import { SuiEvent } from "../sui-events/sui-events.types";
 import { EventModel } from "../db/sequelize/models/event.model";
+import { SuiEvent } from "../sui-events/sui-events.types";
 
 export const createEventHandler = <T extends TContractEvent>(
 	Model: ModelStatic<any>,
