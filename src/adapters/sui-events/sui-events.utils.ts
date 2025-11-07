@@ -19,4 +19,3 @@ export const getEventTypeByName = (name: ContractEvents) =>
   export const isValidNetwork = (
   network: string | undefined,
 ): network is SuiNetwork => VALID_NETWORKS.includes(network as SuiNetwork);
-// postgresql://

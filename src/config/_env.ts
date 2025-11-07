@@ -3,10 +3,7 @@ import { z } from "zod";
 export const envSchema = z.object({
   CORS_ALLOWED_ORIGIN: z.string(),
   DATABASE_URL: z.string().url(),
-  // EVENT_MODULE: z.string(),
-  // EVENT_PACKAGE_ID: z.string(),
-  // EVENT_WRAPPER_MODULE: z.string(),
-  // EVENT_WRAPPER_STRUCT: z.string(),
+  GIVERAP_DATABASE_URL: z.string().url().optional(),
   EVENTS_POLL_INTERVAL: z.coerce.number().default(2000),
   PORT: z.coerce.number().default(3333),
   LISTENER_LIMIT: z.coerce.number().default(50),

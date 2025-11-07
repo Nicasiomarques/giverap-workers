@@ -11,7 +11,7 @@ export const mapTransferCoinEventToDomain = (
   receiver: event.receiver,
   sender: event.sender,
 });
-
 export interface THandleTransferCoinEvent {
   (event: SuiEvent<TransferCoinEvent>): TransferCoinEvent;
 }
+

@@ -9,13 +9,14 @@ import {
 } from "./adapters/db/sequelize";
 import { serverLogger } from "./adapters/logging";
 import { initSuiEventListener } from "./adapters/sui-events";
+import { initGiverapDatabase } from "./adapters/db/sequelize/giverap";
 
 const validateEnv = () => {
   const requiredEnvVars = [
     "DATABASE_URL",
     "EVENTS_POLL_INTERVAL",
-    // "EVENT_PACKAGE_ID",
     "LISTENER_LIMIT",
+    "GIVERAP_DATABASE_URL",
   ];
 
   const missingEnvVars = requiredEnvVars.filter(
@@ -64,7 +65,9 @@ const startWorker = async () => {
   try {
     validateEnv();
     await initSequelizeDatabase();
+    await initGiverapDatabase();
     await initSuiEventListener();
+
     serverLogger.info("Worker started successfully");
   } catch (error) {
     serverLogger.error("Worker failed to start:", error);

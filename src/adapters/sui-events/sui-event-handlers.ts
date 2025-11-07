@@ -15,13 +15,12 @@ const createEventHandler = (
 ): EventHandlerConfig => ({
   name: eventName,
   handler: async (event: SuiEvent<unknown>) => {
-    console.log("rawEvent", JSON.stringify(event, null, 2));
     const handledPayload = eventHandlers[eventName].mapper(event);
     try {
       serverLogger.info(
         `Handling event handler for: ${eventName} ${JSON.stringify(handledPayload, null, 2)}\n\n`,
       );
-      //await handler.handler(handledPayload);
+      await handler.handler(handledPayload);
     } catch (error) {
       serverLogger.error(
         `[createEventHandler]: Fail handling event ${eventName} ${JSON.stringify(handledPayload, null, 2)}: ${error}\n\n`,
