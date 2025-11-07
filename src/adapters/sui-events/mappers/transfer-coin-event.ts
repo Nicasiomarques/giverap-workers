@@ -1,16 +1,17 @@
 import { SuiEvent } from "@/src/adapters/sui-events/sui-events.types";
 import { TransferCoinEvent } from "@/src/core/domain/events/sui-event.contracts";
-import { mapUniqueProps, Raw, WithUnique } from "@/src/shared/mapper-helpers";
+import { mapUniqueProps, WithUnique } from "@/src/shared/mapper-helpers";
 
 export const mapTransferCoinEventToDomain = (
-  event: SuiEvent<Raw<TransferCoinEvent>>,
+  event: SuiEvent<TransferCoinEvent>,
 ): WithUnique<TransferCoinEvent> => ({
-  amount: event.parsedJson.amount,
-  note: event.parsedJson.note,
-  receiver: event.parsedJson.receiver,
   ...mapUniqueProps(event),
+  amount: event.amount,
+  note: event.note,
+  receiver: event.receiver,
+  sender: event.sender,
 });
 
 export interface THandleTransferCoinEvent {
-  (event: SuiEvent<Raw<TransferCoinEvent>>): TransferCoinEvent;
+  (event: SuiEvent<TransferCoinEvent>): TransferCoinEvent;
 }
