@@ -1,13 +1,13 @@
 import { serverLogger } from "@/src/adapters/logging";
 
-import { BlizzardEvents } from "./sui-events.types";
+import { ContractEvents } from "./sui-events.types";
 import { SuiEvent, SuiEventHandler } from "./sui-events.types";
 
 export const createSuiEventWorker = (suiEventListener: { subscribe: any }) => {
   const activeSubscriptions = new Map<string, () => void>();
 
   const addSubscription = async <T>(
-    eventName: BlizzardEvents,
+    eventName: ContractEvents,
     handler: SuiEventHandler<SuiEvent<T>>,
   ): Promise<void> => {
     if (activeSubscriptions.has(eventName)) {

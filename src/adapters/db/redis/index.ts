@@ -3,22 +3,27 @@ import { CacheRepository } from "@/src/ports/out/cache-repository";
 import RedisConnection from "./client";
 
 export const redisRepository: CacheRepository = {
-  async save(key, params, expiresIn) {
+  async save(key: string, params: any, expiresIn: number) {
     const client = await RedisConnection.getConnection();
-    await client.set(key, JSON.stringify(params), {
-      EX: expiresIn,
-    });
+    await client.setEx(key, expiresIn, JSON.stringify(params));
   },
-  async read(key) {
+
+  async read<T = any>(key: string): Promise<T | null> {
     const client = await RedisConnection.getConnection();
-    const result = await client.get(key);
-    if (result) {
-      return JSON.parse(result);
+    const data = await client.get(key);
+
+    if (!data) return null;
+
+    try {
+      return JSON.parse(data) as T;
+    } catch {
+      return null;
     }
-    return result;
   },
-  async destroy(key) {
+
+  async destroy(key: string) {
     const client = await RedisConnection.getConnection();
     await client.del(key);
   },
 };
+

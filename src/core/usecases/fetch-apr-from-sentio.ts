@@ -16,7 +16,7 @@ type BuildFetchAprFromSentio = (deps: Deps) => FetchAprFromSentio;
 
 export const fetchAprFromSentio: BuildFetchAprFromSentio =
   ({ wwGateway, withCache }) =>
-  async (lst) => {
+  async (lst: string) => {
     const cacheKey = `apr:${lst}`;
     const twoWeeksInSeconds = 14 * 24 * 60 * 60;
     const lstUnNormalized = lst.slice(2);

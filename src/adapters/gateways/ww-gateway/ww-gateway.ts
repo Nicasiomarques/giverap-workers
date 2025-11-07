@@ -8,9 +8,14 @@ export const wwGateway: WwGateway = {
   async getMetrics() {
     return await fetchMetrics();
   },
-  async getAprFromSentio(lst) {
+  async getAprFromSentio(lst: string) {
     const result = await fetchApr({ lst });
-    return result.syncSqlResponse.result.rows?.[0];
+    const row = result.syncSqlResponse.result.rows?.[0];
+    if (!row) return null;
+    return {
+      ...row,
+      apr: row.apr ? parseFloat(row.apr) : undefined,
+    };
   },
   async getTotalUsers() {
     return await getTotalUsersFromSentio();

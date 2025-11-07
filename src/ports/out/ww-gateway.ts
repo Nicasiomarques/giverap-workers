@@ -1,16 +1,11 @@
-export type WwGateway = {
-  getMetrics(): Promise<
-    Array<{
-      lst: string;
-      total_fee: string;
-      total_protocol_fee: string;
-      total_users: number;
-      tvl: string;
-    }>
-  >;
-  getAprFromSentio(lst: string): Promise<{
+export interface WwGateway {
+  getMetrics: () => Promise<Array<{ tvl: string; [key: string]: any }>>;
+  getAprFromSentio: (lst: string) => Promise<{
     lst: string;
-    apr: string;
-  }>;
-  getTotalUsers(): Promise<number>;
-};
+    apr?: number;
+    apy?: number;
+    [key: string]: any;
+  } | null>;
+  getTotalUsers: () => Promise<number>;
+}
+

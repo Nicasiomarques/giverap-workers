@@ -1,23 +1,21 @@
 import { AvailableEvents } from "@/src/core/domain/events/available-events";
 
 export namespace GetEventsBySender {
-  export type Args = {
+  export type UseCase = (args: {
+    targetEvents?: AvailableEvents[];
     sender: string;
-    targetEvents: AvailableEvents[];
     page?: number;
     limit?: number;
-  };
-
-  export type Response = {
-    timestamp: string;
-    typeEvent: string;
-    contract: string;
-    sender: string;
-  };
-
-  export type UseCase = (args: Args) => Promise<{
-    data: Response[];
-    page: number;
+  }) => Promise<{
+    data: Array<{
+      timestamp: string;
+      typeEvent: string;
+      sender: string;
+      contract: string;
+    }>;
     limit: number;
-  }>;
+    page: number;
+    totalItems: number;
+  } | null>;
 }
+

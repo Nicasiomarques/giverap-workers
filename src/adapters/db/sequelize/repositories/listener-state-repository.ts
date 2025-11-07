@@ -5,7 +5,9 @@ import {
 
 import { StateModel } from "../models/state.model";
 
-export const setLastCursor = (cursor: SuiCursor) => StateModel.upsert(cursor);
+export const setLastCursor = async (cursor: SuiCursor): Promise<void> => {
+  await StateModel.upsert(cursor);
+};
 
 export const getLastCursor = async (
   type: string,

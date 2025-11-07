@@ -1,4 +1,4 @@
-import { BlizzardEvents } from "@/src/core/domain/events";
+import { ContractEvents } from "@/src/core/domain/events";
 
 import { IListenerStateRepository, SuiCursor } from "../out/cursor-repository";
 
@@ -9,7 +9,7 @@ export interface SuiEventCursor {
 export namespace SuiEventCursor {
   export type Argument = IListenerStateRepository;
   export type Response = {
-    fetchLastCursor: (name: BlizzardEvents) => Promise<SuiCursor | null>;
+    fetchLastCursor: (name: ContractEvents) => Promise<SuiCursor | null>;
     saveCursor: (cursor: SuiCursor) => void;
   };
 }

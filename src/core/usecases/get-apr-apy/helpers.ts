@@ -1,6 +1,7 @@
-import { GetLatestExchangeRatesByLst } from "@/src/ports/out/get-latest-exchange-rate";
-
-import { SyncExchangeRate } from "../../domain/events/sui-event.contracts";
+import {
+  GetLatestExchangeRatesByLst,
+  SyncExchangeRate,
+} from "@/src/ports/out/get-latest-exchange-rate";
 
 export namespace CalculateAprApy {
   export type Dependencies = {

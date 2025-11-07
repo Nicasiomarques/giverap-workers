@@ -5,11 +5,11 @@ import {
   SuiCursor,
 } from "@/src/ports/out/cursor-repository";
 
-import { BlizzardEvents } from "../../domain/events";
+import { ContractEvents } from "../../domain/events";
 
 export const fetchLastCursor =
   (listenerRepository: IListenerStateRepository) =>
-  (name: BlizzardEvents): Promise<SuiCursor | null> => {
+  (name: ContractEvents): Promise<SuiCursor | null> => {
     const type = getEventTypeByName(name);
 
     return listenerRepository.getLastCursor(type);

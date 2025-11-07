@@ -1,9 +1,6 @@
-export type CacheRepository = {
-  read: <T = unknown>(key: string) => Promise<T>;
-  save: <T = unknown>(
-    key: string,
-    params: T,
-    expiresIn?: number,
-  ) => Promise<void>;
+export interface CacheRepository {
+  save: (key: string, params: any, expiresIn: number) => Promise<void>;
+  read: <T = any>(key: string) => Promise<T | null>;
   destroy: (key: string) => Promise<void>;
-};
+}
+

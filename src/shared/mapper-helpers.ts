@@ -2,7 +2,7 @@ import { normalizeStructTag } from "@mysten/sui/utils";
 
 import { SuiEvent } from "../adapters/sui-events/sui-events.types";
 
-export type Raw<T> = { pos0: T };
+export type Raw<T> = { parsedJson: T };
 export type RawLST<T> = Raw<Omit<T, "lst"> & { lst: { name: string } }>;
 
 export type UniqueProps = {
@@ -21,18 +21,18 @@ export const mapUniqueProps = ({
   metadata: { id, sender, timestampMs, type, bcs },
 }: SuiEvent<any>): UniqueProps => ({ ...id, sender, timestampMs, type, bcs });
 
-export const unwrapType = <T>({ pos0 }: Raw<T>) => pos0;
+export const unwrapType = <T>({ parsedJson }: Raw<T>) => parsedJson;
 
 export const getAndNormalizeTypeName = (typename: Typename) =>
   normalizeStructTag(typename.name);
 
 export const defaultMapper = <T, R = T>(
   event: SuiEvent<Raw<T>>,
-  mapper?: (pos0: T) => R,
+  mapper?: (parsedJson: T) => R,
 ): R & UniqueProps => {
   const mappedData = mapper
     ? mapper(unwrapType(event))
-    : (event.pos0 as unknown as R);
+    : (event.parsedJson as unknown as R);
 
   return {
     ...mappedData,

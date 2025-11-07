@@ -1,3 +1,4 @@
-export type GenericHandlerPort<P = any> = {
-  handle(payload: P): Promise<void>;
-};
+export interface GenericHandlerPort<T = any> {
+  handle: (payload: T) => Promise<void>;
+}
+

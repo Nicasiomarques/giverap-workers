@@ -14,7 +14,7 @@ const validateEnv = () => {
   const requiredEnvVars = [
     "DATABASE_URL",
     "EVENTS_POLL_INTERVAL",
-    "EVENT_PACKAGE_ID",
+    // "EVENT_PACKAGE_ID",
     "LISTENER_LIMIT",
   ];
 
@@ -75,14 +75,12 @@ const startWorker = async () => {
   }
 };
 
-// Handle uncaught exceptions
 process.on("uncaughtException", async (error) => {
   serverLogger.error("Fatal: unhandled exception");
   await handleError(error);
   await gracefulShutdown("UNCAUGHT_EXCEPTION");
 });
 
-// Handle unhandled promise rejections
 process.on("unhandledRejection", async (error) => {
   serverLogger.error("Fatal: unhandled rejection");
   await handleError(error);

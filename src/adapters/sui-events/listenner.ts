@@ -1,5 +1,5 @@
 import { serverLogger } from "@/src/adapters/logging";
-import { BlizzardEvents } from "@/src/core/domain/events";
+import { ContractEvents } from "@/src/core/domain/events";
 import { SuiEventCursor } from "@/src/ports/in/sui-event-cursor";
 import { polling } from "@/src/shared/helpers";
 
@@ -16,6 +16,7 @@ export const getEvents: GetEvents = async (
   callback,
   { client, filter, cursor, name, limit },
 ) => {
+  console.log("getEventTypeByName(name)", getEventTypeByName(name));
   const { hasNextPage, data, nextCursor } = await client.queryEvents({
     limit,
     cursor,
@@ -35,7 +36,7 @@ export const getEvents: GetEvents = async (
 export const createSubscribe =
   (suiEventCursor: SuiEventCursor.Response, client = makeSuiClient()) =>
   <T>(
-    name: BlizzardEvents,
+    name: ContractEvents,
     handler: SuiEventHandler<SuiEvent<T>>,
   ): Unsubscribe =>
     polling(

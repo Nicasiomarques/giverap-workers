@@ -19,7 +19,7 @@ export const fetchMetricsFromSentio: BuildFetchMetricsFromSentio =
     const fetchData = async () => {
       const metrics = await wwRepo.getMetrics();
       const totalUsers = await wwRepo.getTotalUsers();
-      const totalTvl = metrics.reduce((acc, cur) => {
+      const totalTvl = metrics.reduce((acc: number, cur: { tvl: string }) => {
         return acc + parseFloat(cur.tvl);
       }, 0);
 
