@@ -29,6 +29,7 @@ export interface GetEvents {
       client: SuiClient;
       name: ContractEvents;
       cursor: EventId | null;
+      eventType: string;
       filter?: SuiEventFilter;
     },
   ): Promise<EventId | null>;

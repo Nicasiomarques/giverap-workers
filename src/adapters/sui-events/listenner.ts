@@ -10,26 +10,28 @@ import {
   SuiEventHandler,
   Unsubscribe,
 } from "./sui-events.types";
-import { getEventTypeByName, intoSuiEvent } from "./sui-events.utils";
+import { getEventTypesByName, intoSuiEvent } from "./sui-events.utils";
 
 export const getEvents: GetEvents = async (
   callback,
-  { client, filter, cursor, name, limit },
+  { client, filter, cursor, name, limit, eventType },
 ) => {
-  console.log("getEventTypeByName(name)", getEventTypeByName(name));
   const { hasNextPage, data, nextCursor } = await client.queryEvents({
     limit,
     cursor,
     order: "ascending",
-    query: { MoveEventType: getEventTypeByName(name), ...filter },
+    query: { MoveEventType: eventType, ...filter },
   });
 
   if (data.length) await callback(data);
 
-  serverLogger.info(`Processing on ${name}: ${data.length}`);
+  serverLogger.info(`Processing ${eventType}: ${data.length}`);
 
   return hasNextPage
-    ? getEvents(callback, { name, client, filter, cursor: nextCursor ?? null })
+    ? getEvents(
+        callback,
+        { name, client, filter, cursor: nextCursor ?? null, limit, eventType },
+      )
     : (nextCursor ?? null);
 };
 
@@ -42,25 +44,36 @@ export const createSubscribe =
     polling(
       `sui-events-${name}`,
       async () => {
-        const cursor = await suiEventCursor.fetchLastCursor(name);
+        const eventTypes = getEventTypesByName(name);
 
-        const nextCursor = await getEvents(
-          async (events) => {
-            for (const event of events) await handler(intoSuiEvent<T>(event));
-          },
-          {
-            name,
-            client,
-            cursor,
-            limit: Number(process.env.LISTENER_LIMIT ?? 50),
-          },
-        );
+        if (!eventTypes.length) {
+          serverLogger.warn(`No Move event types configured for ${name}.`);
+          return;
+        }
 
-        if (nextCursor)
-          suiEventCursor.saveCursor({
-            ...nextCursor,
-            type: getEventTypeByName(name),
-          });
+        for (const eventType of eventTypes) {
+          const cursor = await suiEventCursor.fetchLastCursor(eventType);
+
+          const nextCursor = await getEvents(
+            async (events) => {
+              for (const event of events)
+                await handler(intoSuiEvent<T>(event));
+            },
+            {
+              name,
+              client,
+              cursor,
+              eventType,
+              limit: Number(process.env.LISTENER_LIMIT ?? 50),
+            },
+          );
+
+          if (nextCursor)
+            suiEventCursor.saveCursor({
+              ...nextCursor,
+              type: eventType,
+            });
+        }
       },
       Number(process.env.EVENTS_POLL_INTERVAL!),
     );

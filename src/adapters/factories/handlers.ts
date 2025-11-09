@@ -12,7 +12,6 @@ const transferCoinBaseHandler = createUnifiedEventHandler(
 
 const verifyProjectApprovedUseCase = verifyProjectApproved({
 	projectRepository: projectApplicationRepository(),
-	logger: serverLogger,
 });
 
 export const eventHandlers = {
