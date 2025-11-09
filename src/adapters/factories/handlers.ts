@@ -4,6 +4,8 @@ import { ContractEvents } from "@/src/core/domain/events";
 import { TransferCoinEvent } from "@/src/core/domain/events/sui-event.contracts";
 import { verifyProjectApproved } from "@/src/core/usecases/verify-project-approved";
 import * as Mappers from "@/src/ports/in/handlers";
+import { projectInfoRepository } from "../db/sequelize/repositories/project-info.repository";
+import { WithUnique } from "@/src/shared/mapper-helpers";
 
 const transferCoinBaseHandler = createUnifiedEventHandler(
 	ContractEvents.TransferCoin,
@@ -12,19 +14,25 @@ const transferCoinBaseHandler = createUnifiedEventHandler(
 
 const verifyProjectApprovedUseCase = verifyProjectApproved({
 	projectRepository: projectApplicationRepository(),
+	projectInfoRepository: projectInfoRepository(),
 });
 
 export const eventHandlers = {
 	TransferCoinEvent: {
 		...transferCoinBaseHandler,
-		handler: async (data: TransferCoinEvent) => {
+		handler: async (event: WithUnique<TransferCoinEvent>) => {
       try {
-        const parsedNote = JSON.parse(data.note);
-       
+        const parsedNote = JSON.parse(event.note);
         if (!parsedNote || !parsedNote.id) return;
-       
-        await transferCoinBaseHandler.handler(data);
-        await verifyProjectApprovedUseCase(parsedNote as { id: number });
+        await transferCoinBaseHandler.handler(event);
+        await verifyProjectApprovedUseCase({
+          id: parsedNote.id,
+          txDigest: event.txDigest,
+          sender: event.sender,
+          amount: event.amount,
+          timestampMs: event.timestampMs,
+          receiver: event.receiver,
+        });
       } catch (error) {
         return;
       }

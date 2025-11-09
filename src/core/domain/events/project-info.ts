@@ -1,0 +1,26 @@
+export type ProjectInfo = {
+    id: number;
+    name: string;
+    handle: string;
+    description: string;
+    website: string;
+    profileImageUrl: string;
+    bannerImageUrl: string;
+    isMindshareApproved: boolean;
+    status: string;
+    createdAt: Date;
+    updatedAt: Date;
+    categoryId: number;
+    discord: string;
+    ecosystemId: number;
+    isVerified: boolean;
+    logo: string;
+    metadata: Record<string, unknown>;
+    mindshareShare: string;
+    monthlyActiveUsers: number;
+    projectType: string;
+    targetAudience: string;
+    totalDistributed: number;
+    totalReputation: number;
+    twitter: string;
+  };

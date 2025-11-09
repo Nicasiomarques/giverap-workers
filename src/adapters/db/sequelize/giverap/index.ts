@@ -3,6 +3,7 @@ import { Sequelize } from "sequelize";
 import { serverLogger } from "@/src/adapters/logging";
 
 import { initProjectApplicationModel } from "./project-application.model";
+import { initProjectInfoModel } from "./project-info.model";
 
 const GIVERAP_DATABASE_URL = process.env.GIVERAP_DATABASE_URL;
 
@@ -32,6 +33,7 @@ export const initGiverapDatabase = async () => {
   try {
     await giverapSequelize.authenticate();
     await initProjectApplicationModel(giverapSequelize);
+    await initProjectInfoModel(giverapSequelize);
     serverLogger.info("[GiverapDB] Connection established successfully.");
   } catch (error) {
     serverLogger.error("[GiverapDB] Unable to connect to the database.", error);
