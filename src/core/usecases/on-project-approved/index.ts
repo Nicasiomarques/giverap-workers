@@ -1,71 +1,62 @@
 import type { ProjectApplication } from "@/src/core/domain/events/project-aplication";
-import type * as repositories from "@/src/ports/out";
 import type { LoyaltyProgramPlan } from "@/src/core/domain/events/loyalty-program";
+import type * as repositories from "@/src/ports/out";
 import { PaymentMetadata } from "../../domain/events/project-info";
-import { getRelativeEndDate } from "./helpers";
 
-type OnProjectApprovedDeps = {
+type RegisterProjectPaymentDeps = {
   projectInfoRepository: repositories.GiverapProjectInfoRepository;
-  loyaltyProgramRepository: repositories.GiverapLoyaltyProgramRepository;
 };
 
-type OnProjectApprovedArgs = {
+type RegisterProjectPaymentArgs = {
   project: ProjectApplication;
   plan: LoyaltyProgramPlan;
   payment: PaymentMetadata;
 };
 
-export type OnProjectApproved = (args: OnProjectApprovedArgs) => Promise<void>;
+type PaymentMetadataWithPlan = PaymentMetadata & {
+  plan: LoyaltyProgramPlan;
+};
 
-export const buildOnProjectApproved =
-  ({ projectInfoRepository, loyaltyProgramRepository }: OnProjectApprovedDeps): OnProjectApproved =>
+type ProjectInfoMetadata = {
+  payments?: PaymentMetadataWithPlan[];
+  [key: string]: unknown;
+};
+
+export type RegisterProjectPayment = (
+  args: RegisterProjectPaymentArgs,
+) => Promise<void>;
+
+const serializePlan = (plan: LoyaltyProgramPlan): LoyaltyProgramPlan => ({
+  ...plan,
+});
+
+export const buildRegisterProjectPayment =
+  ({ projectInfoRepository }: RegisterProjectPaymentDeps): RegisterProjectPayment =>
   async ({ project, plan, payment }) => {
-    await projectInfoRepository.add({
-      id: project.id,
-      name: project.projectName,
-      handle: project.handle,
-      description: project.description,
-      website: project.website,
-      projectType: project.projectType,
-      targetAudience: project.targetAudience,
-      isMindshareApproved: project.requestMindshare,
-      status: project.status,
-      metadata: {
-        payments: [
-          {
-            plan,
-            txDigest: payment.txDigest,
-            receiver: payment.receiver,
-            paidBy: payment.paidBy,
-            amount: payment.amount,
-            paidAt: payment.paidAt,
-          },
-        ],
-      },
-    });
+    const projectInfo = await projectInfoRepository.findById(project.id);
+    if (!projectInfo) return;
 
-    await loyaltyProgramRepository.add({
-      projectId: project.id,
-      name: `Loyalty Program ${project.projectName}`,
-      description: project.description,
-      isActive: true,
-      ...getRelativeEndDate(plan.durationInDays),
+    const metadata = (projectInfo.metadata ?? {}) as ProjectInfoMetadata;
+    const existingPayments = Array.isArray(metadata.payments)
+      ? metadata.payments
+      : [];
+
+    const alreadyRegistered = existingPayments.some(
+      (registeredPayment) => registeredPayment.txDigest === payment.txDigest,
+    );
+
+    if (alreadyRegistered) return;
+
+    const paymentWithPlan: PaymentMetadataWithPlan = {
+      ...payment,
+      plan: serializePlan(plan),
+    };
+
+    await projectInfoRepository.update(project.id, {
       metadata: {
-        projectId: project.id,
-        projectName: project.projectName,
-        projectDescription: project.description,
-        projectWebsite: project.website,
-        projectType: project.projectType,
-        projectTargetAudience: project.targetAudience,
-        projectGoals: project.goals,
-        plan: plan.name,
-        planId: plan.id,
+        ...metadata,
+        payments: [...existingPayments, paymentWithPlan],
       },
-      maxParticipants: plan.maxParticipants,
-      maxRewardsPerUser: plan.maxRewardsPerUser,
-      requiredReputation: plan.requiredReputation,
-      rewardAmount: plan.rewardAmount,
-      rewardType: plan.rewardType,
+      status: project.status,
     });
   };
-

@@ -7,9 +7,13 @@ import {
   closeSequelizeConnection,
   initSequelizeDatabase,
 } from "./adapters/db/sequelize";
-import { initGiverapDatabase } from "./adapters/db/sequelize/giverap";
+import {
+  closeGiverapConnection,
+  initGiverapDatabase,
+} from "./adapters/db/sequelize/giverap";
 import { serverLogger } from "./adapters/logging";
 import { initSuiEventListener } from "./adapters/sui-events";
+import { initBackgroundJobs } from "./adapters/workers";
 
 const validateEnv = () => {
   const requiredEnvVars = [
@@ -49,10 +53,17 @@ const handleError = async (error: unknown) => {
   }
 };
 
+let stopBackgroundJobs: (() => void) | null = null;
+
 const gracefulShutdown = async (signal: string) => {
   serverLogger.info(`Received ${signal}. Starting graceful shutdown...`);
   try {
+    if (stopBackgroundJobs) {
+      stopBackgroundJobs();
+      stopBackgroundJobs = null;
+    }
     await closeSequelizeConnection();
+    await closeGiverapConnection();
     serverLogger.info("Graceful shutdown completed");
     process.exit(0);
   } catch (error) {
@@ -67,6 +78,7 @@ const startWorker = async () => {
     await initSequelizeDatabase();
     await initGiverapDatabase();
     await initSuiEventListener();
+    stopBackgroundJobs = initBackgroundJobs();
 
     serverLogger.info("Worker started successfully");
   } catch (error) {

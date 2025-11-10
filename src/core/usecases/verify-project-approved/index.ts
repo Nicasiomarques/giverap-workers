@@ -1,13 +1,13 @@
-import type { OnProjectApproved } from "@/src/core/usecases/on-project-approved";
+import type { RegisterProjectPayment } from "@/src/core/usecases/on-project-approved";
 import type * as repositories from "@/src/ports/out";
 import plans from "./plans";
 
-type VerifyProjectApprovedDeps = {
+type RegisterPaymentForApprovedProjectDeps = {
   projectRepository: repositories.GiverapProjectRepository;
-  onProjectApproved: OnProjectApproved;
+  registerProjectPayment: RegisterProjectPayment;
 };
 
-type VerifyProjectArgs = {
+type RegisterPaymentForApprovedProjectArgs = {
   id: number;
   txDigest: string;
   sender: string;
@@ -16,21 +16,29 @@ type VerifyProjectArgs = {
   receiver: string;
 };
 
-type VerifyProjectApprovedBuild = (deps: VerifyProjectApprovedDeps) => (args: VerifyProjectArgs) => Promise<boolean>;
+type RegisterPaymentForApprovedProjectBuild = (
+  deps: RegisterPaymentForApprovedProjectDeps,
+) => (args: RegisterPaymentForApprovedProjectArgs) => Promise<boolean>;
 
-export const verifyProjectApproved: VerifyProjectApprovedBuild =
-  ({ projectRepository, onProjectApproved }) =>
+export const registerPaymentForApprovedProject: RegisterPaymentForApprovedProjectBuild =
+  ({ projectRepository, registerProjectPayment }) =>
   async (payload) => {
     const project = await projectRepository.findById(payload.id);
+    
     if (!project) return false;
 
-    const isApproved = [project.status === "approved", !!project.reviewedAt, !!project.reviewerId].every(Boolean);
+    const isApproved = [
+      project.status === "approved",
+      Boolean(project.reviewedAt),
+      Boolean(project.reviewerId),
+    ].every(Boolean);
+
     if (!isApproved) return false;
 
     const plan = plans.find((p) => +payload.amount === p.amount);
     if (!plan) return false;
 
-    await onProjectApproved({
+    await registerProjectPayment({
       project,
       plan,
       payment: {

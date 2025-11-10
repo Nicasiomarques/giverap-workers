@@ -1,11 +1,10 @@
 import { projectApplicationRepository } from "@/src/adapters/db/sequelize/giverap/project-application.repository";
-import { loyaltyProgramRepository } from "@/src/adapters/db/sequelize/repositories/loyalty-program.repository";
 import { projectInfoRepository } from "@/src/adapters/db/sequelize/repositories/project-info.repository";
 import { createUnifiedEventHandler } from "@/src/adapters/factories/event-handler-factory";
 import { ContractEvents } from "@/src/core/domain/events/contract-events";
 import { TransferCoinEvent } from "@/src/core/domain/events/sui-event.contracts";
-import { buildOnProjectApproved } from "@/src/core/usecases/on-project-approved";
-import { verifyProjectApproved } from "@/src/core/usecases/verify-project-approved";
+import { buildRegisterProjectPayment } from "@/src/core/usecases/on-project-approved";
+import { registerPaymentForApprovedProject } from "@/src/core/usecases/verify-project-approved";
 import * as Mappers from "@/src/ports/in/handlers";
 import { WithUnique } from "@/src/shared/mapper-helpers";
 
@@ -14,15 +13,13 @@ const transferCoinBaseHandler = createUnifiedEventHandler(
 	Mappers.mapTransferCoinEventToDomain,
 );
 
-const verifyProjectApprovedUseCase = (() => {
-	return verifyProjectApproved({
+const registerPaymentForApprovedProjectUseCase =
+	registerPaymentForApprovedProject({
 		projectRepository: projectApplicationRepository(),
-		onProjectApproved: buildOnProjectApproved({
+		registerProjectPayment: buildRegisterProjectPayment({
 			projectInfoRepository: projectInfoRepository(),
-			loyaltyProgramRepository: loyaltyProgramRepository(),
 		}),
-	});
-})();
+	})
 
 export const eventHandlers = {
 	TransferCoinEvent: {
@@ -32,7 +29,7 @@ export const eventHandlers = {
 				const parsedNote = JSON.parse(event.note);
 				if (!parsedNote || !parsedNote.id) return;
 				await transferCoinBaseHandler.handler(event);
-				await verifyProjectApprovedUseCase({
+				await registerPaymentForApprovedProjectUseCase({
 					id: parsedNote.id,
 					txDigest: event.txDigest,
 					sender: event.sender,

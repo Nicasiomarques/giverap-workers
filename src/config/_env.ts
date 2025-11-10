@@ -12,6 +12,8 @@ export const envSchema = z.object({
   SENTIO_API_KEY: z.string(),
   REDIS_URL: z.string().url(),
   SENTIO_CACHE_IN_SECONDS: z.coerce.number(),
+  PROJECT_APPROVAL_JOB_INTERVAL: z.coerce.number().default(60000),
+  PROJECT_PAYMENT_JOB_INTERVAL: z.coerce.number().default(60000),
 });
 
 const _envSchema = envSchema.safeParse(process.env);
