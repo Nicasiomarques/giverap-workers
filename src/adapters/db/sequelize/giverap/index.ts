@@ -2,6 +2,7 @@ import { Sequelize } from "sequelize";
 
 import { serverLogger } from "@/src/adapters/logging";
 
+import { initLoyaltyProgramModel } from "./loyalty-program.model";
 import { initProjectApplicationModel } from "./project-application.model";
 import { initProjectInfoModel } from "./project-info.model";
 
@@ -34,6 +35,7 @@ export const initGiverapDatabase = async () => {
     await giverapSequelize.authenticate();
     await initProjectApplicationModel(giverapSequelize);
     await initProjectInfoModel(giverapSequelize);
+    await initLoyaltyProgramModel(giverapSequelize);
     serverLogger.info("[GiverapDB] Connection established successfully.");
   } catch (error) {
     serverLogger.error("[GiverapDB] Unable to connect to the database.", error);

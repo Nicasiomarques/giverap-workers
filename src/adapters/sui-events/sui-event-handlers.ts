@@ -1,4 +1,4 @@
-import { ContractEvents } from "@/src/core/domain/events";
+import { ContractEvents } from "@/src/core/domain/events/contract-events";
 
 import { eventHandlers } from "../factories/handlers";
 import { serverLogger } from "../logging";

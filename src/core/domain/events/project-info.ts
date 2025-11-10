@@ -1,3 +1,10 @@
+export type PaymentMetadata = {
+  txDigest: string;
+  receiver: string;
+  paidBy: string;
+  amount: string;
+  paidAt: number;
+};
 export type ProjectInfo = {
     id: number;
     name: string;

@@ -5,7 +5,7 @@ import type {
   SuiEventFilter,
 } from "@mysten/sui/client";
 
-import { ContractEvents } from "@/src/core/domain/events";
+import { ContractEvents } from "@/src/core/domain/events/contract-events";
 
 export type SuiEvent<T = unknown> = T & {
   metadata: MystenSuiEvent;

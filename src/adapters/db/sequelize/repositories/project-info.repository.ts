@@ -1,4 +1,5 @@
 import { GiverapProjectInfoRepository } from "@/src/ports/out/giverap-project-info";
+
 import { ProjectInfoModel } from "../giverap/project-info.model";
 
 export const projectInfoRepository = (): GiverapProjectInfoRepository => {

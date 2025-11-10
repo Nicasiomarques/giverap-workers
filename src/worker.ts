@@ -7,9 +7,9 @@ import {
   closeSequelizeConnection,
   initSequelizeDatabase,
 } from "./adapters/db/sequelize";
+import { initGiverapDatabase } from "./adapters/db/sequelize/giverap";
 import { serverLogger } from "./adapters/logging";
 import { initSuiEventListener } from "./adapters/sui-events";
-import { initGiverapDatabase } from "./adapters/db/sequelize/giverap";
 
 const validateEnv = () => {
   const requiredEnvVars = [
